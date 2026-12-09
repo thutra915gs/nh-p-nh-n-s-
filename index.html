@@ -1,3 +1,8 @@
+
+
+
+HTML icon
+index_v4
 <!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bản đồ Quản trị Số Toàn cảnh | Trường Tiểu học và THCS 915 Gia Sàng</title>
 <style>
 :root{--navy:#172b4d;--blue:#2457a6;--gold:#d8a947;--ink:#20304a;--muted:#68758b;--bg:#f3f6fb;--line:#e4eaf2;--white:#fff;--teal:#138a83;--purple:#5c4d9a;--rose:#c04862;--green:#15803d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}.top{background:linear-gradient(115deg,#142746,#244e83 65%,#3476a5);color:white;padding:28px max(22px,calc((100vw - 1400px)/2));position:relative;overflow:hidden}.top:after{content:'915';position:absolute;right:6%;top:-42px;font-size:190px;font-weight:900;color:#ffffff0d;letter-spacing:-12px}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#e7c979;font-weight:700}.top h1{font-family:Arial,"Segoe UI",sans-serif;font-size:clamp(24px,3vw,38px);margin:9px 0 8px;font-weight:650}.top p{margin:0;color:#dce7f5;font-size:14px}
@@ -130,7 +135,8 @@
         <option value="has">Lớp có HS khuyết tật</option>
       </select>
       <button class="btn secondary" onclick="resetStudentFilters()">Đặt lại</button>
-      <button class="btn" onclick="downloadStudentCSV()">Xuất CSV Học sinh</button>
+      <button class="btn success" onclick="exportStudentExcelReport()">📊 Xuất Báo cáo Excel</button>
+      <button class="btn secondary" onclick="downloadStudentCSV()">Xuất CSV</button>
       <button class="btn secondary" onclick="window.print()">In thống kê</button>
     </div>
 
@@ -225,7 +231,8 @@
         </select>
         <button class="btn secondary" onclick="resetSpecialFilters()">Đặt lại</button>
         <button class="btn success" id="btnAddSpecial" hidden onclick="openSpecialForm(-1)">+ Thêm HS diện chính sách / KT</button>
-        <button class="btn" onclick="downloadSpecialCSV()">Xuất CSV Danh sách</button>
+        <button class="btn success" onclick="exportSpecialExcelReport()">📊 Xuất Báo cáo Excel</button>
+        <button class="btn secondary" onclick="downloadSpecialCSV()">Xuất CSV</button>
         <button class="btn secondary" onclick="window.print()">In danh sách</button>
       </div>
 
@@ -293,7 +300,8 @@
       <select id="degreeFilter" onchange="render()"><option value="">Tất cả trình độ</option></select>
       <button class="btn secondary" onclick="resetFilters()">Đặt lại</button>
       <button class="btn success" id="btnAddStaff" hidden onclick="openStaffForm(-1)">+ Thêm giáo viên / nhân sự mới</button>
-      <button class="btn" onclick="downloadCSV()">Xuất CSV Nhân sự</button>
+      <button class="btn success" onclick="exportStaffExcelReport()">📊 Xuất Báo cáo Excel</button>
+      <button class="btn secondary" onclick="downloadCSV()">Xuất CSV</button>
       <button class="btn secondary" onclick="window.print()">In danh sách</button>
     </div>
     <section class="metrics">
@@ -4008,6 +4016,118 @@ function downloadSpecialCSV() {
   a.click();
 }
 
+
+function buildExcelReportBlob(title, subtitle, headers, rows, footerRow) {
+  const now = new Date();
+  const dateStr = `Ngày ${String(now.getDate()).padStart(2,'0')} tháng ${String(now.getMonth()+1).padStart(2,'0')} năm ${now.getFullYear()}`;
+  const colSpan = headers.length;
+  const halfLeft = Math.max(2, Math.floor(colSpan / 2));
+  const halfRight = colSpan - halfLeft;
+
+  const thHtml = headers.map(h => `<th style="background:#172b4d;color:#ffffff;font-weight:bold;border:1px solid #8fa3bf;padding:7px 6px;text-align:center;vertical-align:middle">${esc(h)}</th>`).join('');
+  const bodyHtml = rows.map((r, idx) => {
+    const bg = idx % 2 === 1 ? '#f8fafd' : '#ffffff';
+    return `<tr style="background:${bg}">${r.map(cell => {
+      const val = cell ?? '';
+      const isTextCode = typeof val === 'string' && /^0\d{7,}$|^\d{10,}$/.test(val.trim());
+      const style = isTextCode ? 'mso-number-format:"\@";text-align:center;' : (typeof val === 'number' ? 'text-align:center;' : 'text-align:left;');
+      return `<td style="border:1px solid #cbd5e1;padding:6px;vertical-align:middle;${style}">${esc(val)}</td>`;
+    }).join('')}</tr>`;
+  }).join('');
+
+  const footHtml = footerRow ? `<tr>${footerRow.map(cell => `<td style="background:#eef4fc;font-weight:bold;border:1px solid #8fa3bf;padding:7px 6px;text-align:center">${esc(cell ?? '')}</td>`).join('')}</tr>` : '';
+
+  const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="UTF-8"><style>body,table{font-family:"Times New Roman",serif;font-size:12pt;}</style></head>
+<body>
+<table>
+  <tr>
+    <td colspan="${halfLeft}" style="text-align:center;font-weight:bold">UBND PHƯỜNG GIA SÀNG<br><u>TRƯỜNG TIỂU HỌC VÀ THCS 915 GIA SÀNG</u></td>
+    <td colspan="${halfRight}" style="text-align:center;font-weight:bold">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br><u>Độc lập - Tự do - Hạnh phúc</u></td>
+  </tr>
+  <tr><td colspan="${colSpan}" style="text-align:right;font-style:italic;padding-top:4px">${dateStr}</td></tr>
+  <tr><td colspan="${colSpan}" style="text-align:center;font-weight:bold;font-size:14pt;padding-top:10px">${esc(title)}</td></tr>
+  <tr><td colspan="${colSpan}" style="text-align:center;font-style:italic;padding-bottom:10px">${esc(subtitle)}</td></tr>
+  <thead><tr>${thHtml}</tr></thead>
+  <tbody>${bodyHtml}</tbody>
+  <tfoot>${footHtml}</tfoot>
+  <tr><td colspan="${colSpan}" style="padding-top:12px"></td></tr>
+  <tr>
+    <td colspan="${halfLeft}" style="text-align:center;font-weight:bold">NGƯỜI LẬP BIỂU<br><i style="font-weight:normal">(Ký, ghi rõ họ tên)</i></td>
+    <td colspan="${halfRight}" style="text-align:center;font-weight:bold">HIỆU TRƯỞNG<br><i style="font-weight:normal">(Ký tên, đóng dấu)</i></td>
+  </tr>
+</table>
+</body></html>`;
+  return new Blob(['\ufeff' + doc], { type: 'application/vnd.ms-excel;charset=utf-8' });
+}
+
+function triggerDownload(blob, filename) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+function exportSpecialExcelReport() {
+  const arr = getFilteredSpecialStudents();
+  const title = $('specialTableTitle').textContent.toUpperCase();
+  const subtitle = `Năm học 2026 – 2027 · Tổng số: ${arr.length} học sinh`;
+  const headers = ['STT','Mã học sinh','Họ và tên','Lớp','Điểm trường','Cấp học','Ngày sinh','Giới tính','Dân tộc','Dạng khuyết tật','Diện chính sách','Họ tên cha','Họ tên mẹ','SĐT liên hệ','Hộ khẩu thường trú','GVCN phụ trách'];
+  const rows = arr.map((s, i) => [
+    i + 1, String(s.studentId || ''), s.fullName, s.className, s.campus, s.level,
+    s.dob, s.gender, s.ethnic, s.disabilityType || 'Không', s.policy || 'Không',
+    s.father, s.mother, String(s.phone || ''), s.address, s.gvcnName
+  ]);
+  const blob = buildExcelReportBlob(title, subtitle, headers, rows, null);
+  triggerDownload(blob, 'Bao_cao_DS_Hoc_sinh_khuyet_tat_chinh_sach_915.xls');
+}
+
+function exportStudentExcelReport() {
+  const arr = getFilteredClasses();
+  const sumTotal = arr.reduce((s, x) => s + x.total, 0);
+  const sumMale = arr.reduce((s, x) => s + x.male, 0);
+  const sumFemale = arr.reduce((s, x) => s + x.female, 0);
+  const sumEthnic = arr.reduce((s, x) => s + x.ethnic, 0);
+  const sumEthnicFem = arr.reduce((s, x) => s + x.ethnicFemale, 0);
+  const sumSemi = arr.reduce((s, x) => s + x.semiBoarding, 0);
+  const sumDisabled = arr.reduce((s, x) => s + x.disabled, 0);
+  const title = 'BÁO CÁO THỐNG KÊ SĨ SỐ VÀ CƠ CẤU HỌC SINH';
+  const subtitle = `${$('studentTableTitle').textContent} · Năm học 2026 – 2027`;
+  const headers = ['STT','Tên lớp','Điểm trường','Khối','Cấp học','Tổng HS','Nam','Nữ','Tỉ lệ Nữ (%)','Dân tộc','Tỉ lệ DT (%)','Nữ DT','Tỉ lệ Nữ DT (%)','Bán trú','Tỉ lệ BT (%)','Khuyết tật','Tỉ lệ KT (%)','GVCN','SĐT GVCN'];
+  const rows = arr.map((c, i) => [
+    i + 1, c.className, c.campus, 'Khối ' + c.grade, c.level,
+    c.total, c.male, c.female, c.femalePct.toFixed(2) + '%',
+    c.ethnic, c.ethnicPct.toFixed(2) + '%', c.ethnicFemale, c.ethnicFemalePct.toFixed(2) + '%',
+    c.semiBoarding, c.semiBoardingPct.toFixed(2) + '%', c.disabled, c.disabledPct.toFixed(2) + '%',
+    c.gvcnName, String(c.gvcnPhone || '')
+  ]);
+  const footer = [
+    '', 'TỔNG CỘNG', `${arr.length} lớp`, '', '',
+    sumTotal, sumMale, sumFemale, (sumTotal ? (100*sumFemale/sumTotal).toFixed(2) : '0.00') + '%',
+    sumEthnic, (sumTotal ? (100*sumEthnic/sumTotal).toFixed(2) : '0.00') + '%',
+    sumEthnicFem, (sumTotal ? (100*sumEthnicFem/sumTotal).toFixed(2) : '0.00') + '%',
+    sumSemi, (sumTotal ? (100*sumSemi/sumTotal).toFixed(2) : '0.00') + '%',
+    sumDisabled, (sumTotal ? (100*sumDisabled/sumTotal).toFixed(2) : '0.00') + '%',
+    '', ''
+  ];
+  const blob = buildExcelReportBlob(title, subtitle, headers, rows, footer);
+  triggerDownload(blob, 'Bao_cao_thong_ke_hoc_sinh_915_Gia_Sang.xls');
+}
+
+function exportStaffExcelReport() {
+  const arr = getFilteredPeople();
+  const title = 'DANH SÁCH CÁN BỘ, GIÁO VIÊN, NHÂN VIÊN NHÀ TRƯỜNG';
+  const subtitle = `${$('tableTitle').textContent} · Tổng số: ${arr.length} CBGVNV · Năm học 2026 – 2027`;
+  const headers = ['STT','Họ và tên','Tổ / bộ phận','Ngày sinh','Giới tính','Dân tộc','Trình độ chuyên môn','Bậc trình độ','Chức vụ / nhiệm vụ','Số điện thoại','Chỗ ở hiện nay'];
+  const rows = arr.map((p, i) => [
+    i + 1, p['Họ và tên'], p['Tổ/bộ phận'], p['Ngày sinh'], p['Giới tính'],
+    p['Dân tộc'], p['Trình độ chuyên môn'], getDegreeCategory(p['Trình độ chuyên môn']),
+    p['Chức vụ/Nhiệm vụ'], String(p['Số điện thoại'] || ''), p['Chỗ ở hiện nay']
+  ]);
+  const blob = buildExcelReportBlob(title, subtitle, headers, rows, null);
+  triggerDownload(blob, 'Bao_cao_danh_sach_CBGVNV_915_Gia_Sang.xls');
+}
+
 async function forceReloadFromSheets(isSilent = false) {
   if (!SHEET_API_URL) return;
   try {
@@ -4055,4 +4175,4 @@ async function init() {
 }
 init();
 </script></body></html>
-Analyzing
+Structuring student list for reporting
