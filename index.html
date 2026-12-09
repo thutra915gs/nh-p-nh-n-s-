@@ -16,9 +16,14 @@
 .overlay{display:none;position:fixed;inset:0;background:#10213b80;z-index:20;align-items:center;justify-content:center;padding:18px}.overlay.show{display:flex}.modal{width:min(680px,100%);max-height:90vh;overflow:auto;background:white;border-radius:18px;padding:23px;box-shadow:0 25px 70px #06162b55}.modalhead{display:flex;justify-content:space-between;align-items:start;gap:15px}.modal h2{font:700 22px Arial,"Segoe UI",sans-serif;color:var(--navy);margin:0 0 5px}.close{border:0;background:#eef2f7;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.detail{background:#f5f7fb;padding:12px;border-radius:10px}.detail label{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}.detail div{font-size:13px;font-weight:600;overflow-wrap:anywhere}
 .form-field{display:flex;flex-direction:column;gap:5px}.form-field label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase}.form-field input,.form-field select{height:38px;border:1px solid var(--line);border-radius:9px;padding:0 11px;font:inherit;color:var(--ink);background:#fff;width:100%}
 .youthbox{margin-top:24px;background:#f8fafc;border:1px solid var(--line);padding:15px;border-radius:12px}.youthbox h3{margin:0 0 6px;color:var(--navy)}.youthbox p{margin:0;color:var(--muted);font-size:12px}.footer{padding:20px 0 35px;text-align:center;color:#8490a2;font-size:11px}
+.sub-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;background:#e8eef6;padding:6px;border-radius:12px;width:fit-content}
+.sub-tab-btn{border:0;background:transparent;color:var(--ink);padding:9px 16px;border-radius:9px;font:650 13px Inter,"Segoe UI",Arial,sans-serif;cursor:pointer;transition:.16s;display:flex;align-items:center;gap:6px}
+.sub-tab-btn:hover{background:#ffffff88}
+.sub-tab-btn.active{background:var(--navy);color:#fff;box-shadow:0 3px 10px #14274629}
+.polgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
 .overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}.overview-card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 5px 18px #203c6408}.overview-card h3{margin:0 0 12px;color:var(--navy);font-size:17px;display:flex;justify-content:space-between;align-items:center}.stat-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}.stat-row:last-child{border-bottom:0}.stat-row b{color:var(--navy)}
 @media(max-width:1150px){.metrics.six{grid-template-columns:repeat(3,1fr)}.metrics.five{grid-template-columns:repeat(3,1fr)}.gradegrid{grid-template-columns:repeat(5,1fr)}.overview-grid{grid-template-columns:1fr}}
-@media(max-width:850px){.metrics,.metrics.five,.metrics.six{grid-template-columns:repeat(2,1fr)}.teamgrid,.deggrid{grid-template-columns:repeat(2,1fr)}.gradegrid{grid-template-columns:repeat(3,1fr)}.edit-toggle-btn{margin-left:0}}
+@media(max-width:850px){.metrics,.metrics.five,.metrics.six{grid-template-columns:repeat(2,1fr)}.teamgrid,.deggrid,.polgrid{grid-template-columns:repeat(2,1fr)}.gradegrid{grid-template-columns:repeat(3,1fr)}.edit-toggle-btn{margin-left:0}}
 @media(max-width:560px){.teamgrid{grid-template-columns:1fr}.metrics,.metrics.five,.metrics.six{gap:8px}.metric{padding:13px}.metric strong{font-size:25px}.wrap{padding:0 12px}.detailgrid{grid-template-columns:1fr}.top{padding:24px 18px}}
 @media print{.toolbar,.btn,.note,.nav-tabs,.sync-bar,.edit-banner{display:none!important}.top{background:#244e83!important;print-color-adjust:exact}.wrap{max-width:none;margin:10px;padding:0}.scroll{max-height:none;overflow:visible}.panel{break-inside:avoid}.team{break-inside:avoid}}
 </style></head><body>
@@ -76,7 +81,8 @@
         <div class="stat-row"><span>Tổng số các em học sinh</span><b id="ovRowTotalHS">2.199 học sinh (64 lớp)</b></div>
         <div class="stat-row"><span>Cơ cấu giới tính</span><b id="ovRowGenderHS">1.123 Nam (51,07%) · 1.076 Nữ (48,93%)</b></div>
         <div class="stat-row"><span>Học sinh dân tộc thiểu số</span><b id="ovRowEthnicHS">503 học sinh (22,87%) · Nữ DT: 255 em (11,60%)</b></div>
-        <div class="stat-row"><span>Học sinh khuyết tật hòa nhập</span><b id="ovRowDisabledHS">16 học sinh (0,73% · Tiểu học: 7 · THCS: 9)</b></div>
+        <div class="stat-row"><span>Học sinh khuyết tật hòa nhập</span><b id="ovRowDisabledHS">16 học sinh (Trí tuệ: 9 · Vận động: 4 · Nghe: 2 · Khác: 1)</b></div>
+        <div class="stat-row"><span>Học sinh diện chính sách đặc thù</span><b id="ovRowPolicyHS">23 hồ sơ theo dõi (Hộ nghèo: 3 · Cận nghèo: 1 · Con TB/BB: 1 · DT Ngái NĐ 66/423: 2 · Mồ côi: 1)</b></div>
         <div class="stat-row"><span>Cấp Tiểu học & Cấp THCS</span><b id="ovRowLevelHS">Tiểu học: 1.194 HS (38 lớp) · THCS: 1.005 HS (26 lớp)</b></div>
         <div class="stat-row"><span>Học sinh ăn bán trú tại trường</span><b id="ovRowSemiHS">1.337 học sinh (60,8%) · Nội trú: 0</b></div>
       </div>
@@ -94,6 +100,12 @@
   </div>
 
   <div id="view-students" hidden>
+    <div class="sub-tabs">
+      <button class="sub-tab-btn active" id="stSubBtn-classes" onclick="switchStudentSubTab('classes')">📊 Sĩ số & Cơ cấu 64 lớp học</button>
+      <button class="sub-tab-btn" id="stSubBtn-special" onclick="switchStudentSubTab('special')">♿ Danh sách chi tiết HS Khuyết tật & Diện chính sách <span class="tag rose" id="badgeSpecialCount" style="margin-left:4px">23 HS</span></button>
+    </div>
+
+    <div id="stSubView-classes">
     <div class="toolbar">
       <div class="search"><input id="sq" placeholder="Tìm tên lớp (1A1, 6A3…), điểm trường, hoặc tên GVCN…" oninput="renderStudents()"></div>
       <select id="campusFilter" onchange="renderStudents()">
@@ -186,6 +198,91 @@
         <div class="empty" id="studentEmpty" hidden>Không tìm thấy lớp học phù hợp với bộ lọc.</div>
       </div>
     </section>
+    </div>
+
+    <div id="stSubView-special" hidden>
+      <div class="toolbar">
+        <div class="search"><input id="spq" placeholder="Tìm họ tên HS, mã định danh, lớp, tên bố/mẹ, địa chỉ, SĐT…" oninput="renderSpecialStudents()"></div>
+        <select id="spGroupFilter" onchange="renderSpecialStudents()">
+          <option value="">Tất cả nhóm (23 HS)</option>
+          <option value="disabled">HS Khuyết tật hòa nhập (16)</option>
+          <option value="policy">HS Diện chính sách khác (07)</option>
+          <option value="both">HS Khuyết tật kèm diện CS đặc biệt</option>
+        </select>
+        <select id="spCampusFilter" onchange="renderSpecialStudents()">
+          <option value="">Tất cả điểm trường</option>
+          <option value="Trường chính">Trường chính</option>
+          <option value="Phân hiệu 1">Phân hiệu 1</option>
+          <option value="Phân hiệu 2">Phân hiệu 2</option>
+        </select>
+        <select id="spLevelFilter" onchange="renderSpecialStudents()">
+          <option value="">Tất cả cấp học</option>
+          <option value="Tiểu học">Cấp Tiểu học (Khối 1–5)</option>
+          <option value="THCS">Cấp THCS (Khối 6–9)</option>
+        </select>
+        <select id="spDetailFilter" onchange="renderSpecialStudents()">
+          <option value="">Tất cả dạng tật / diện CS</option>
+        </select>
+        <button class="btn secondary" onclick="resetSpecialFilters()">Đặt lại</button>
+        <button class="btn success" id="btnAddSpecial" hidden onclick="openSpecialForm(-1)">+ Thêm HS diện chính sách / KT</button>
+        <button class="btn" onclick="downloadSpecialCSV()">Xuất CSV Danh sách</button>
+        <button class="btn secondary" onclick="window.print()">In danh sách</button>
+      </div>
+
+      <section class="metrics six">
+        <div class="metric"><div class="label">Tổng hồ sơ theo dõi</div><strong id="spTotal">23</strong><small id="spTotalSub">Tiểu học: 11 · THCS: 12</small></div>
+        <div class="metric"><div class="label">HS Khuyết tật</div><strong id="spDisTotal" style="color:var(--rose)">16</strong><small id="spDisSub">Tiểu học: 07 · THCS: 09</small></div>
+        <div class="metric"><div class="label">KT Trí tuệ</div><strong id="spDisIntel">9</strong><small id="spDisIntelPct">56,3% tổng số HS khuyết tật</small></div>
+        <div class="metric"><div class="label">KT Vận động</div><strong id="spDisMotor">4</strong><small id="spDisMotorPct">25,0% tổng số HS khuyết tật</small></div>
+        <div class="metric"><div class="label">KT Nghe & Khác</div><strong id="spDisOther">3</strong><small id="spDisOtherSub">Nghe: 02 · Khác: 01</small></div>
+        <div class="metric"><div class="label">Diện CS khác (Không KT)</div><strong id="spPolOnly" style="color:var(--teal)">7</strong><small id="spPolOnlySub">Nghèo/Cận nghèo: 4 · DT Ngái: 2 · Con TB: 1</small></div>
+      </section>
+
+      <div class="section-head">
+        <h2>Thống kê theo Dạng khuyết tật & Diện chính sách thụ hưởng</h2>
+        <span>Chọn một thẻ bên dưới để lọc nhanh danh sách học sinh tương ứng</span>
+      </div>
+      <section class="polgrid" id="specialCategoryGrid"></section>
+
+      <div class="section-head">
+        <h2>Danh sách chi tiết học sinh khuyết tật & diện chính sách</h2>
+        <span id="specialResultCount"></span>
+      </div>
+      <section class="panel">
+        <div class="tabletop">
+          <div>
+            <h3 id="specialTableTitle">Danh sách toàn trường (23 học sinh)</h3>
+            <small id="specialTableHint">Nhấn vào họ tên học sinh để xem hồ sơ chi tiết (mã định danh, nơi sinh, phụ huynh, GVCN phụ trách)</small>
+          </div>
+          <div id="specialEditActions" hidden style="display:flex;gap:8px">
+            <button class="btn success sm" style="height:36px;padding:0 14px" onclick="saveChangesToSheets()">💾 Đồng bộ lên Google Sheets</button>
+          </div>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Mã học sinh</th>
+                <th>Họ và tên</th>
+                <th>Lớp / Điểm trường</th>
+                <th>Ngày sinh</th>
+                <th>Giới tính</th>
+                <th>Dân tộc</th>
+                <th>Dạng khuyết tật</th>
+                <th>Diện chính sách</th>
+                <th>Họ tên cha / mẹ</th>
+                <th>SĐT liên hệ</th>
+                <th>Hộ khẩu thường trú</th>
+                <th id="specialActionCol" hidden>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="specialRows"></tbody>
+          </table>
+          <div class="empty" id="specialEmpty" hidden>Không tìm thấy học sinh phù hợp với bộ lọc.</div>
+        </div>
+      </section>
+    </div>
   </div>
 
   <div id="view-staff" hidden>
@@ -276,6 +373,44 @@
   </div>
 </div>
 
+<div class="overlay" id="specialModalOverlay" onclick="if(event.target===this)closeSpecialModal()">
+  <div class="modal">
+    <div class="modalhead">
+      <div><h2 id="spmTitle">Thêm học sinh diện khuyết tật / chính sách</h2><small style="color:var(--muted)">Cập nhật thông tin học sinh vào danh sách theo dõi của trường</small></div>
+      <button class="close" onclick="closeSpecialModal()">×</button>
+    </div>
+    <div class="detailgrid" style="margin-top:16px">
+      <div class="form-field"><label>Họ và tên (*)</label><input id="spfName" placeholder="Ví dụ: Nguyễn Văn A"></div>
+      <div class="form-field"><label>Mã học sinh</label><input id="spfCode" placeholder="26..."></div>
+      <div class="form-field"><label>Lớp (*)</label><select id="spfClass"></select></div>
+      <div class="form-field"><label>Ngày sinh</label><input id="spfDob" placeholder="dd/mm/yyyy"></div>
+      <div class="form-field"><label>Giới tính</label><select id="spfGender"><option value="Nam">Nam</option><option value="Nữ">Nữ</option></select></div>
+      <div class="form-field"><label>Dân tộc</label><input id="spfEthnic" value="Kinh"></div>
+      <div class="form-field"><label>Dạng khuyết tật (nếu có)</label>
+        <select id="spfDisType">
+          <option value="">Không khuyết tật</option>
+          <option value="Khuyết tật trí tuệ">Khuyết tật trí tuệ</option>
+          <option value="Khuyết tật vận động">Khuyết tật vận động</option>
+          <option value="Khuyết tật nghe">Khuyết tật nghe</option>
+          <option value="Khuyết tật nhìn">Khuyết tật nhìn</option>
+          <option value="Khuyết tật ngôn ngữ">Khuyết tật ngôn ngữ</option>
+          <option value="Khuyết tật khác">Khuyết tật khác</option>
+        </select>
+      </div>
+      <div class="form-field"><label>Diện chính sách</label><input id="spfPolicy" value="Không" placeholder="Hộ nghèo / Cận nghèo / Mồ côi..."></div>
+      <div class="form-field"><label>Họ tên cha</label><input id="spfFather" placeholder="Họ tên cha"></div>
+      <div class="form-field"><label>Họ tên mẹ</label><input id="spfMother" placeholder="Họ tên mẹ"></div>
+      <div class="form-field"><label>SĐT liên hệ</label><input id="spfPhone" placeholder="09..."></div>
+      <div class="form-field"><label>Nơi sinh</label><input id="spfPob" placeholder="Bệnh viện..."></div>
+      <div class="form-field" style="grid-column:1/-1"><label>Hộ khẩu thường trú</label><input id="spfAddress" placeholder="Tổ..., Phường..., Thái Nguyên"></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px">
+      <button class="btn secondary" onclick="closeSpecialModal()">Hủy bỏ</button>
+      <button class="btn success" onclick="submitSpecialForm()">Xác nhận lưu học sinh</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxsrPZwwN-y1t70a0P6Z3BKSdn50jADl78Xe81CGkggnLkNuUV-RyBQGd94a4ZHuxSEZg/exec";
 const ADMIN_PASS = "admin9152026";
@@ -291,206 +426,2698 @@ const YOUTH_LIST = ["Bùi Thị Hảo","Mai Phương Thảo","Phạm Thị Bảo
 
 const EMBEDDED_DATA = {
   "people": [
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "1", "Họ và tên": "Bùi Thị Nhíp", "Ngày sinh": "09/3/1979", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 2, phường Tích Lương, tỉnh Thái Nguyên", "Số điện thoại": "0888313303", "Chức vụ/Nhiệm vụ": "PHT"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "2", "Họ và tên": "Nguyễn Ngọc Bích", "Ngày sinh": "06/08/1975", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 1, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0912381775", "Chức vụ/Nhiệm vụ": "Tổ trưởng CM - GVCN 3A6"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "3", "Họ và tên": "Vi Thị Nga", "Ngày sinh": "30/10/1991", "Dân tộc": "Mông", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 27, phường Linh Sơn, tỉnh Thái nguyên", "Số điện thoại": "0971104822", "Chức vụ/Nhiệm vụ": "Tổ phó CM - GVCN 2A2"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "4", "Họ và tên": "Chu Hải Anh", "Ngày sinh": "05/11/1980", "Dân tộc": "Nùng", "Giới tính": "Nam", "Trình độ chuyên môn": "Đại học Sư phạm Mĩ thuật", "Chỗ ở hiện nay": "Tổ 35 P. Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0975258649", "Chức vụ/Nhiệm vụ": "GV Mĩ thuật"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "5", "Họ và tên": "Trần Thị Hồng Anh", "Ngày sinh": "14/03/1985", "Dân tộc": "Nùng", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 18 phường Phan Đình Phùng tỉnh Thái Nguyên", "Số điện thoại": "0393655531", "Chức vụ/Nhiệm vụ": "GVCN 3A8"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "6", "Họ và tên": "Nguyễn Thị Chiên", "Ngày sinh": "01/9/1974", "Dân tộc": "kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 25, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0912743008", "Chức vụ/Nhiệm vụ": "GVCN 2A6"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "7", "Họ và tên": "Tô Thị Đông", "Ngày sinh": "28/02/1988", "Dân tộc": "Nùng", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Xóm Trung Thành, xã Văn Lăng, tỉnh Thái Nguyên", "Số điện thoại": "0377039259", "Chức vụ/Nhiệm vụ": "GVCN 2A7"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "8", "Họ và tên": "Nguyễn Thi Thu Hà", "Ngày sinh": "25/09/1973", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ Dân phố Hương Sơn 1, phường Gia Sàng,tỉnh Thái Nguyên", "Số điện thoại": "0973642083", "Chức vụ/Nhiệm vụ": "GVCN 3A2"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "9", "Họ và tên": "Nguyễn Thị Thu Hà", "Ngày sinh": "24/04/1973", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 13, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0854627168", "Chức vụ/Nhiệm vụ": "Giáo viên buổi 2"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "10", "Họ và tên": "Bùi Thị Hảo", "Ngày sinh": "10/01/1994", "Dân tộc": "Sán Dìu", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 71, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0969948597", "Chức vụ/Nhiệm vụ": "GVCN 1A4"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "11", "Họ và tên": "Hoàng Thị Thu Hằng", "Ngày sinh": "14/12/1975", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 1, phường Gia Sàng, tỉnh Thái Nguyên.", "Số điện thoại": "0913657662", "Chức vụ/Nhiệm vụ": "GVCN 1A1"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "12", "Họ và tên": "Nguyễn Thị Thu Hằng", "Ngày sinh": "09/09/1979", "Dân tộc": "Mường", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 88, Phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0967323125", "Chức vụ/Nhiệm vụ": "GVCN 1A8"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "13", "Họ và tên": "Nguyễn Thu Hằng", "Ngày sinh": "23/1/1982", "Dân tộc": "Tày", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Sư phạm Âm nhạc", "Chỗ ở hiện nay": "Tổ 51, Phường Phan Đình Phùng, Tỉnh Thái Nguyên", "Số điện thoại": "0986286231", "Chức vụ/Nhiệm vụ": "GV Âm nhạc"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "14", "Họ và tên": "Hứa Thu Hiền", "Ngày sinh": "14/4/1988", "Dân tộc": "Nùng", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 74, Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0917558244", "Chức vụ/Nhiệm vụ": "GVCN 1A5"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "15", "Họ và tên": "Nguyễn Thị Minh Huệ", "Ngày sinh": "01/11/1978", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 20. P. Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0946326678", "Chức vụ/Nhiệm vụ": "GVCN 3A1"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "16", "Họ và tên": "Hà Thanh Huyền", "Ngày sinh": "6/3/1989", "Dân tộc": "Nùng", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 10, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0928902333", "Chức vụ/Nhiệm vụ": "GVCN 3A7"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "17", "Họ và tên": "Lê Thanh Hương", "Ngày sinh": "01/12/1979", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Sư phạm Mĩ thuật", "Chỗ ở hiện nay": "Tổ 85, P. Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0981695602", "Chức vụ/Nhiệm vụ": "GV Mĩ thuật"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "18", "Họ và tên": "Dương Thu Hường", "Ngày sinh": "02/07/1975", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 26, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0919149375", "Chức vụ/Nhiệm vụ": "GVCN 2A1"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "19", "Họ và tên": "Nguyễn Thùy Linh", "Ngày sinh": "10/10/1988", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 8, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0972697981", "Chức vụ/Nhiệm vụ": "GVCN 1A2"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "20", "Họ và tên": "Đặng Thị Nguyệt", "Ngày sinh": "1/5/1994", "Dân tộc": "Sán Dìu", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 62, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0984277023", "Chức vụ/Nhiệm vụ": "GVCN 1A3"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "21", "Họ và tên": "Lưu Vũ Huyền Nhung", "Ngày sinh": "03/09/1985", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Sư phạm Âm nhạc", "Chỗ ở hiện nay": "Tổ 3, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0976898818", "Chức vụ/Nhiệm vụ": "GV âm nhạc"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "22", "Họ và tên": "Bạch Thị Kim Oanh", "Ngày sinh": "12/08/1972", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 2, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0914996659", "Chức vụ/Nhiệm vụ": "GVCN 3A3"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "23", "Họ và tên": "Trần Lan Phương", "Ngày sinh": "18/07/1993", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 21, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0398608222", "Chức vụ/Nhiệm vụ": "Giáo viên buổi 2"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "24", "Họ và tên": "Nguyễn Thị Quỳnh", "Ngày sinh": "15/8/1985", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 4, phường Linh Sơn, tỉnh Thái Nguyên", "Số điện thoại": "0976897896", "Chức vụ/Nhiệm vụ": "GVCN 2A4"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "25", "Họ và tên": "Trần Xuân Quý", "Ngày sinh": "24/12/1971", "Dân tộc": "Kinh", "Giới tính": "Nam", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 41 phường Phan Đình Phùng tỉnh Thái Nguyên", "Số điện thoại": "0983804307", "Chức vụ/Nhiệm vụ": "Giáo viên buổi 2"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "26", "Họ và tên": "Lý Thu Thảo", "Ngày sinh": "31/08/1994", "Dân tộc": "Nùng", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Thôn Yến Lạc , Xã Na Rì, tỉnh Thái Nguyên", "Số điện thoại": "0963107284", "Chức vụ/Nhiệm vụ": "GVCN 2A8"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "27", "Họ và tên": "Trần Lệ Thu", "Ngày sinh": "20/11/1976", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 2, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0916527587", "Chức vụ/Nhiệm vụ": "GVCN 1A6"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "28", "Họ và tên": "Luân Thị Hoài Thương", "Ngày sinh": "16/09/1990", "Dân tộc": "Nùng", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 1, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0359005633", "Chức vụ/Nhiệm vụ": "GVCN 2A3"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "29", "Họ và tên": "Lý Thị Trang", "Ngày sinh": "9/3/1990", "Dân tộc": "Nùng", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 22, Phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0979297162", "Chức vụ/Nhiệm vụ": "GVCN 1A7"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "30", "Họ và tên": "Nguyễn Thị Huyền Trang", "Ngày sinh": "26/8/1987", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 38, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0343757222", "Chức vụ/Nhiệm vụ": "GVCN 2A5"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "31", "Họ và tên": "Đặng Thị Xiêm", "Ngày sinh": "15/09/1997", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 6, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0342578684", "Chức vụ/Nhiệm vụ": "GVCN 3A5"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "32", "Họ và tên": "Dương Ngọc Mai", "Ngày sinh": "26/08/1995", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "TDP Phú Xá 2, phường Tích Lương, tỉnh Thái Nguyên", "Số điện thoại": "0978345821", "Chức vụ/Nhiệm vụ": "Giáo viên HĐ-235- GVCN 3A4"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "33", "Họ và tên": "Chu Yến Nhi", "Ngày sinh": "01/02/2000", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Xóm Lê Hồng Phong, Xã Phú Lương, tỉnh Thái Nguyên", "Số điện thoại": "0327934087", "Chức vụ/Nhiệm vụ": "Giáo viên HĐ-ĐMK"},
-    {"Tổ/bộ phận": "Tổ 1, 2, 3", "STT tổ": "34", "Họ và tên": "Hoàng Hồng Thuý", "Ngày sinh": "18/08/2003", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Thôn Lễ Nhượng, xã Lạng Giang, tỉnh Bắc Ninh", "Số điện thoại": "0354345525", "Chức vụ/Nhiệm vụ": "Giáo viên HĐ - 235"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "1", "Họ và tên": "Trần Thu Hoài", "Ngày sinh": "18/2/1977", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Thạc sĩ QLGD", "Chỗ ở hiện nay": "Tổ dân phố 34, phường Tích Lương, tỉnh Thái Nguyên", "Số điện thoại": "0913105286", "Chức vụ/Nhiệm vụ": "PHT"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "2", "Họ và tên": "Nguyễn Thị Huyền", "Ngày sinh": "07/10/1989", "Dân tộc": "Tày", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "TDP Cam Giá 4, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0988071244", "Chức vụ/Nhiệm vụ": "Tổ trưởng CM - GVCN 5A3"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "3", "Họ và tên": "Nguyễn Thị Hà Giang", "Ngày sinh": "13/9/1996", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 38, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0962458747", "Chức vụ/Nhiệm vụ": "Tổ phó CM - GVCN 5A2"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "4", "Họ và tên": "Dương Ngọc Ánh", "Ngày sinh": "08/11/1987", "Dân tộc": "Kinh", "Giới tính": "Nam", "Trình độ chuyên môn": "Đại học Giáo dục Thể chất", "Chỗ ở hiện nay": "Tổ 20, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0973036684", "Chức vụ/Nhiệm vụ": "GV Giáo dục thể chất"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "5", "Họ và tên": "Hứa Kim Chi", "Ngày sinh": "04/01/1998", "Dân tộc": "Tày", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Xóm Bộc Nhiêu, xã Trung Hội, tỉnh Thái Nguyên.", "Số điện thoại": "0398114727", "Chức vụ/Nhiệm vụ": "GVCN 5A6"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "6", "Họ và tên": "Ân Tiến Dũng", "Ngày sinh": "16/07/1989", "Dân tộc": "Sán Dìu", "Giới tính": "Nam", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Xóm Cầu Gai, xã Nam Hòa, tỉnh Thái Nguyên", "Số điện thoại": "0979400914", "Chức vụ/Nhiệm vụ": "GVCN 5A5"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "7", "Họ và tên": "Nguyễn Thị Hải", "Ngày sinh": "08/03/1987", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học khoa học thư viện", "Chỗ ở hiện nay": "Tổ 21, phường Quan Triều, tỉnh Thái Nguyên", "Số điện thoại": "0974123803", "Chức vụ/Nhiệm vụ": "Nhân viên thư viện"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "8", "Họ và tên": "Nguyễn Thị Hiền", "Ngày sinh": "01/01/1979", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Sư phạm Tiếng Anh", "Chỗ ở hiện nay": "Tổ 1, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0334169181", "Chức vụ/Nhiệm vụ": "GV Tiếng Anh"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "9", "Họ và tên": "Nguyễn Thị Kim Hoa", "Ngày sinh": "21/8/1973", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 1, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0328949966", "Chức vụ/Nhiệm vụ": "Giáo viên buổi 2"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "10", "Họ và tên": "Lưu Thị Huệ", "Ngày sinh": "23/08/1995", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 55, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0344473154", "Chức vụ/Nhiệm vụ": "GVCN 4A5"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "11", "Họ và tên": "Dương Thị Lan", "Ngày sinh": "24/05/1977", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 10, phường Gia Sàng, tỉnh Thái Nguyên.", "Số điện thoại": "0974425022", "Chức vụ/Nhiệm vụ": "GVCN 4A6"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "12", "Họ và tên": "Nguyễn Đàm Lâm", "Ngày sinh": "01/9/1985", "Dân tộc": "Tày", "Giới tính": "Nam", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 2, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0973947380", "Chức vụ/Nhiệm vụ": "GVCN 4A1"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "13", "Họ và tên": "Nguyễn Thị Nga", "Ngày sinh": "02/08/1983", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Công nghệ thông tin", "Chỗ ở hiện nay": "Tổ 1, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0987687362", "Chức vụ/Nhiệm vụ": "GV Tin học"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "14", "Họ và tên": "Lê Thị Nhàn", "Ngày sinh": "11/01/1977", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 12, phường Linh Sơn, tỉnh Thái Nguyên", "Số điện thoại": "0967576824", "Chức vụ/Nhiệm vụ": "GVCN 4A2"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "15", "Họ và tên": "Trương Thị Hồng Nhung", "Ngày sinh": "17/05/1972", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 10, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0978 662 578", "Chức vụ/Nhiệm vụ": "GVCN 4A7"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "16", "Họ và tên": "Nguyễn Thị Thanh Thảo", "Ngày sinh": "31/3/1979", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Sư phạm Tiếng Anh", "Chỗ ở hiện nay": "Tổ 2, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0969700825", "Chức vụ/Nhiệm vụ": "GV Tiếng Anh"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "17", "Họ và tên": "Vũ Thị Thi", "Ngày sinh": "02/09/1973", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 16, Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0368868438", "Chức vụ/Nhiệm vụ": "GVCN 5A4"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "18", "Họ và tên": "Nguyễn Thị Thơm", "Ngày sinh": "30/8/1979", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Sư phạm Tiếng Anh", "Chỗ ở hiện nay": "Tổ 2, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "091 6994936", "Chức vụ/Nhiệm vụ": "GV Tiếng Anh"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "19", "Họ và tên": "Nguyễn Hà Thu", "Ngày sinh": "28/03/1989", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Sư phạm Tiếng Anh", "Chỗ ở hiện nay": "Tổ 21, phường Tích Lương, tỉnh Thái Nguyên", "Số điện thoại": "0374700233", "Chức vụ/Nhiệm vụ": "GV Tiếng Anh"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "20", "Họ và tên": "Ngô Minh Thuỳ", "Ngày sinh": "22/10/1980", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 43, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0979581588", "Chức vụ/Nhiệm vụ": "GVCN 5A7"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "21", "Họ và tên": "Nguyễn Thị Thu Thương", "Ngày sinh": "24/5/1988", "Dân tộc": "Nùng", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học khoa học thư viện", "Chỗ ở hiện nay": "Tổ 38, phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0972517405", "Chức vụ/Nhiệm vụ": "Nhân viên thư viện"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "22", "Họ và tên": "Trần Thu Trang", "Ngày sinh": "7/5/1995", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Thạc sĩ Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 25, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0965539958", "Chức vụ/Nhiệm vụ": "GVCN 4A4"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "23", "Họ và tên": "Nguyễn Thị Thu Trà", "Ngày sinh": "15/8/1982", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Công nghệ thông tin", "Chỗ ở hiện nay": "Tổ 17, phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0971785999", "Chức vụ/Nhiệm vụ": "GV Tin học"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "24", "Họ và tên": "Đoàn Thanh Tuấn", "Ngày sinh": "15/9/1983", "Dân tộc": "Kinh", "Giới tính": "Nam", "Trình độ chuyên môn": "Đại học Giáo dục Thể chất", "Chỗ ở hiện nay": "Tổ 45, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0969950951", "Chức vụ/Nhiệm vụ": "GV Giáo dục thể chất"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "25", "Họ và tên": "Nguyễn Thị Thanh Xuân", "Ngày sinh": "30/11/1973", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 58, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0971218918", "Chức vụ/Nhiệm vụ": "GVCN 5A1"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "26", "Họ và tên": "Nguyễn Quỳnh Anh", "Ngày sinh": "05/11/1997", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 19, phường Tích Lương, tỉnh Thái Nguyên", "Số điện thoại": "0965786511", "Chức vụ/Nhiệm vụ": "GV hợp đồng- 235- GVCN 4A3"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "27", "Họ và tên": "Vũ Minh Hiếu", "Ngày sinh": "02/11/1997", "Dân tộc": "Kinh", "Giới tính": "Nam", "Trình độ chuyên môn": "Đại học Sư phạm Tiếng Anh", "Chỗ ở hiện nay": "Tổ 9, Phường Gia Sàng, Tỉnh Thái Nguyên", "Số điện thoại": "0988597097", "Chức vụ/Nhiệm vụ": "Giáo viên HĐ - ĐMK"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "28", "Họ và tên": "Nguyễn Huy Hoàng", "Ngày sinh": "01/01/2001", "Dân tộc": "Kinh", "Giới tính": "Nam", "Trình độ chuyên môn": "Đại học Giáo dục Thể chất", "Chỗ ở hiện nay": "Thôn Công Tum, Xã Tân Kỳ, Tỉnh Thái Nguyên", "Số điện thoại": "0392189886", "Chức vụ/Nhiệm vụ": "GV hợp đồng- 235"},
-    {"Tổ/bộ phận": "Tổ 4, 5", "STT tổ": "29", "Họ và tên": "Vũ Thị Loan", "Ngày sinh": "17/11/1995", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học", "Chỗ ở hiện nay": "Tổ 19, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0867626299", "Chức vụ/Nhiệm vụ": "Giáo viên HĐ - ĐMK"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "1", "Họ và tên": "Nguyễn Hải Yến", "Ngày sinh": "24/3/1985", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Thạc sĩ Sinh học", "Chỗ ở hiện nay": "Xóm Hải Hà, Xã Văn Hán, tỉnh Thái Nguyên", "Số điện thoại": "0981262598", "Chức vụ/Nhiệm vụ": "Tổ trưởng chuyên môn - GVCN 6A2"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "2", "Họ và tên": "Dương Thị Hương", "Ngày sinh": "15/07/1988", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Toán - Tin", "Chỗ ở hiện nay": "Tổ 7, Phường Gia Sàng, Tỉnh Thái Nguyên", "Số điện thoại": "0977997184", "Chức vụ/Nhiệm vụ": "Tổ phó chuyên môn - GVCN 6A7"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "3", "Họ và tên": "Dương Thị Kiều Anh", "Ngày sinh": "08/12/1978", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Toán - Lí", "Chỗ ở hiện nay": "Tổ 9, Phường Tích Lương, tỉnh Thái Nguyên", "Số điện thoại": "0988708751", "Chức vụ/Nhiệm vụ": "Giáo viên biên chế"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "4", "Họ và tên": "Nguyễn Ngọc Anh", "Ngày sinh": "14/12/1982", "Dân tộc": "Tày", "Giới tính": "Nam", "Trình độ chuyên môn": "Thạc sĩ Lí", "Chỗ ở hiện nay": "TDP 91, Phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0912196058", "Chức vụ/Nhiệm vụ": "Giáo viên biên chế"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "5", "Họ và tên": "Phan Thị Hà", "Ngày sinh": "05/02/1987", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Sinh - Hoá", "Chỗ ở hiện nay": "TDP 3, Phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0987026860", "Chức vụ/Nhiệm vụ": "Giáo viên biên chế - GVCN 8A5"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "6", "Họ và tên": "Lê Thị Hồng", "Ngày sinh": "04/10/1981", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Toán", "Chỗ ở hiện nay": "Tổ 16, Phường Phan đình Phùng tỉnh Thái Nguyên", "Số điện thoại": "0886789656", "Chức vụ/Nhiệm vụ": "Giáo viên biên chế - GVCN 6A1"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "7", "Họ và tên": "Nguyễn Thị Hoàng Nguyên", "Ngày sinh": "16/12/1986", "Dân tộc": "Nùng", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Tin", "Chỗ ở hiện nay": "Tổ 2, Phường Tích Lương. tỉnh Thái Nguyên", "Số điện thoại": "0862254828", "Chức vụ/Nhiệm vụ": "Giáo viên biên chế - GVCN 8A1"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "8", "Họ và tên": "Phạm Hữu Phúc", "Ngày sinh": "16/06/1981", "Dân tộc": "Kinh", "Giới tính": "Nam", "Trình độ chuyên môn": "Đại học Sinh - GDTC", "Chỗ ở hiện nay": "TDP 40, Phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0975488128", "Chức vụ/Nhiệm vụ": "Giáo viên biên chế"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "9", "Họ và tên": "Nguyễn Lệ Quyên", "Ngày sinh": "23/06/1994", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Thạc sĩ Toán", "Chỗ ở hiện nay": "TDP 3, Phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0388772306", "Chức vụ/Nhiệm vụ": "Giáo viên biên chế"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "10", "Họ và tên": "Nguyễn Thị Thu", "Ngày sinh": "11/08/1985", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Văn", "Chỗ ở hiện nay": "Tổ 31, Phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0975025284", "Chức vụ/Nhiệm vụ": "Nhân viên thiết bị"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "11", "Họ và tên": "Lê Thị Thanh Thuỷ", "Ngày sinh": "03/02/1991", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Thạc sĩ Hoá", "Chỗ ở hiện nay": "Tổ 3, Phường Quan Triều, Tỉnh Thái Nguyên", "Số điện thoại": "0356235644", "Chức vụ/Nhiệm vụ": "Giáo viên biên chế"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "12", "Họ và tên": "Ngô Thị Thu Thuỷ", "Ngày sinh": "20/02/1980", "Dân tộc": "Nùng", "Giới tính": "Nữ", "Trình độ chuyên môn": "Thạc sĩ Toán", "Chỗ ở hiện nay": "Tổ 10, Phường Phan đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0912926588", "Chức vụ/Nhiệm vụ": "Giáo viên biên chế - GVCN 8A2"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "13", "Họ và tên": "Nguyễn Thị Đoan Trang", "Ngày sinh": "23/04/1973", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Toán", "Chỗ ở hiện nay": "Tổ 48, Phường Phan Đình Phường, tinh Thái Nguyên", "Số điện thoại": "0565860888", "Chức vụ/Nhiệm vụ": "Giáo viên biên chế"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "14", "Họ và tên": "Dương Thị Uyên", "Ngày sinh": "26/04/1985", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Toán - Tin", "Chỗ ở hiện nay": "Tổ 9 Phường Phan đình Phùng tỉnh Thái Nguyên", "Số điện thoại": "0915768225", "Chức vụ/Nhiệm vụ": "Giáo viên biên chế - GVCN 9A7"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "15", "Họ và tên": "Bùi Ngọc Viễn", "Ngày sinh": "03/08/1984", "Dân tộc": "Kinh", "Giới tính": "Nam", "Trình độ chuyên môn": "Đại học KHTN", "Chỗ ở hiện nay": "Tổ 18, Phường Linh Sơn, tỉnh Thái Nguyên", "Số điện thoại": "0982804504", "Chức vụ/Nhiệm vụ": "Giáo viên biên chế - GVCN 9A1"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "16", "Họ và tên": "Đỗ Thị Thu Hiền", "Ngày sinh": "30/12/1996", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Thạc sĩ Toán", "Chỗ ở hiện nay": "Tổ 21, Phường Tích Lương, Thái Nguyên", "Số điện thoại": "0333063807", "Chức vụ/Nhiệm vụ": "GV hợp đồng- 235 - GVCN 7A6"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "17", "Họ và tên": "Thân Thị Hường", "Ngày sinh": "03/04/2001", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Toán", "Chỗ ở hiện nay": "Xã Phúc Hoà-tỉnh Bắc Ninh", "Số điện thoại": "0356308856", "Chức vụ/Nhiệm vụ": "GV hợp đồng- 235 - GVCN 7A4"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "18", "Họ và tên": "Nguyễn Thị Thùy Linh", "Ngày sinh": "14/10/1988", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Toán", "Chỗ ở hiện nay": "Tổ 1, Phường Tích Lương, tỉnh Thái Nguyên", "Số điện thoại": "0962511436", "Chức vụ/Nhiệm vụ": "GV hợp đồng- 235"},
-    {"Tổ/bộ phận": "Tổ KHTN", "STT tổ": "19", "Họ và tên": "Lê Minh Ngọc", "Ngày sinh": "14/08/1996", "Dân tộc": "Kinh", "Giới tính": "Nam", "Trình độ chuyên môn": "Đại học Hoá", "Chỗ ở hiện nay": "Tổ 25, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0389508110", "Chức vụ/Nhiệm vụ": "GV hợp đồng- 235"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "1", "Họ và tên": "Nguyễn Thị Hồng Vân", "Ngày sinh": "12/11/1973", "Dân tộc": "Tày", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Ngữ văn", "Chỗ ở hiện nay": "Tổ 31- Phường Phan Đình Phùng- Tỉnh Thái Nguyên", "Số điện thoại": "0986087367", "Chức vụ/Nhiệm vụ": "Phó Hiệu trưởng"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "2", "Họ và tên": "Đào Thị Vân Anh", "Ngày sinh": "12/05/1984", "Dân tộc": "Tày", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Ngữ văn", "Chỗ ở hiện nay": "Tổ 30. Hoàng Văn Thụ", "Số điện thoại": "0982708666", "Chức vụ/Nhiệm vụ": "Tổ trưởng CM - Giáo viên - GVCN 7A1"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "3", "Họ và tên": "Trần Thị Thanh Xuyên", "Ngày sinh": "22/10/1990", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Thạc sĩ Lịch sử", "Chỗ ở hiện nay": "Tổ 1, phường Gia Sàng", "Số điện thoại": "0968018862", "Chức vụ/Nhiệm vụ": "Tổ phó CM - Giáo viên - GVCN 7A5"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "4", "Họ và tên": "Nguyễn Thị Hạnh", "Ngày sinh": "04/09/1982", "Dân tộc": "Tày", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Ngữ văn", "Chỗ ở hiện nay": "Tổ 1 , phường Quyết Thắng", "Số điện thoại": "0982953468", "Chức vụ/Nhiệm vụ": "Giáo viên"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "5", "Họ và tên": "Nguyễn Thị Khánh Hiền", "Ngày sinh": "01/ 06/ 1980", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Văn", "Chỗ ở hiện nay": "Tổ 23, phường Quan Triều", "Số điện thoại": "0962050206", "Chức vụ/Nhiệm vụ": "Giáo viên - GVCN 6A6"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "6", "Họ và tên": "Trần Thị Thu Hoài", "Ngày sinh": "06/03/1983", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Địa Lí", "Chỗ ở hiện nay": "Tổ 40, phường Phan Đình Phùng", "Số điện thoại": "0372421788", "Chức vụ/Nhiệm vụ": "Giáo viên - GVCN 6A5"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "7", "Họ và tên": "Trần Thị Hương", "Ngày sinh": "14/06/1990", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Văn - Địa", "Chỗ ở hiện nay": "TDP Hương Sơn 2, phường Gia Sàng", "Số điện thoại": "989557191", "Chức vụ/Nhiệm vụ": "Giáo viên"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "8", "Họ và tên": "Nguyễn Thị Kiều", "Ngày sinh": "15/03/1981", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Ngữ văn", "Chỗ ở hiện nay": "Tổ 1, phường Gia Sàng", "Số điện thoại": "0988686294", "Chức vụ/Nhiệm vụ": "Giáo viên - GVCN 9A6"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "9", "Họ và tên": "Nguyễn Thị Thuỳ Linh", "Ngày sinh": "02/01/1983", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Thạc sĩ Ngữ văn", "Chỗ ở hiện nay": "Tổ 40, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0983155636", "Chức vụ/Nhiệm vụ": "Giáo viên - GVCN 6A4"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "10", "Họ và tên": "Hà Thị Phương Loan", "Ngày sinh": "28/04/1984", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Ngữ văn", "Chỗ ở hiện nay": "Tổ 14 phường Tích Lương", "Số điện thoại": "0339125886", "Chức vụ/Nhiệm vụ": "Giáo viên - GVCN 9A5"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "11", "Họ và tên": "Đinh Thị Thanh Nam", "Ngày sinh": "18/08/1978", "Dân tộc": "kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "ĐH GDCD", "Chỗ ở hiện nay": "Tổ 30, Phan Đình Phùng", "Số điện thoại": "0979852595", "Chức vụ/Nhiệm vụ": "GV - GVCN 9A2"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "12", "Họ và tên": "Nguyễn Thị Anh Ngọc", "Ngày sinh": "17/07/1993", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Th.s Văn học Việt Nam", "Chỗ ở hiện nay": "Tổ 8-phường Phan đình Phùng tỉnh Thái Nguyên", "Số điện thoại": "0353563628", "Chức vụ/Nhiệm vụ": "Giáo viên"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "13", "Họ và tên": "Đào Thị Phương Nhung", "Ngày sinh": "08/11/1981", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Ngữ văn", "Chỗ ở hiện nay": "Tổ 32, phường Phan Đình Phùng", "Số điện thoại": "0855230567", "Chức vụ/Nhiệm vụ": "Giáo viên - GVCN 8A6"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "14", "Họ và tên": "Lê Khắc Phúc", "Ngày sinh": "01/04/1980", "Dân tộc": "Kinh", "Giới tính": "Nam", "Trình độ chuyên môn": "Đại học Ngữ văn", "Chỗ ở hiện nay": "Tổ Quyết Thắng,Phường Bách Quang", "Số điện thoại": "0915662596", "Chức vụ/Nhiệm vụ": "Giáo viên - GVCN 8A3"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "15", "Họ và tên": "Mai Phương Thảo", "Ngày sinh": "12/7/1995", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Văn- Địa", "Chỗ ở hiện nay": "Tổ 12, phường Phan Đình Phùng", "Số điện thoại": "0389592666", "Chức vụ/Nhiệm vụ": "Giáo viên"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "16", "Họ và tên": "Vương Thị Thủy", "Ngày sinh": "05/11/1987", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Văn sử", "Chỗ ở hiện nay": "Tổ 29, phường Phan Đình Phùng", "Số điện thoại": "0359277131", "Chức vụ/Nhiệm vụ": "Giáo viên - GVCN 7A2"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "17", "Họ và tên": "Hoàng Thị Ngọc Trâm", "Ngày sinh": "06/01/2000", "Dân tộc": "Tày", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Địa lí", "Chỗ ở hiện nay": "Tổ 2, Phường Quan Triều, tỉnh Thái Nguyên", "Số điện thoại": "0834614568", "Chức vụ/Nhiệm vụ": "Giáo viên"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "18", "Họ và tên": "Ma Thị Uyên", "Ngày sinh": "25/12/1998", "Dân tộc": "Tày", "Giới tính": "Nữ", "Trình độ chuyên môn": "Th.s Văn học Việt Nam", "Chỗ ở hiện nay": "xã Minh Quang, Tuyên Quang", "Số điện thoại": "0329089191", "Chức vụ/Nhiệm vụ": "Giáo viên"},
-    {"Tổ/bộ phận": "Tổ KHXH", "STT tổ": "19", "Họ và tên": "Phạm Thị Bảo Yến", "Ngày sinh": "08/9/1992", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Th.s Lịch sử", "Chỗ ở hiện nay": "Tổ 9, phường Tích Lương, tỉnh Thái Nguyên", "Số điện thoại": "0378656414", "Chức vụ/Nhiệm vụ": "Giáo viên"},
-    {"Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật", "STT tổ": "1", "Họ và tên": "Bùi Thị Thanh Hoàn", "Ngày sinh": "03/04/1975", "Dân tộc": "Mường", "Giới tính": "Nữ", "Trình độ chuyên môn": "ĐHSP tiếng Anh", "Chỗ ở hiện nay": "Tổ 12, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0967705566", "Chức vụ/Nhiệm vụ": "Hiệu trưởng"},
-    {"Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật", "STT tổ": "2", "Họ và tên": "Ninh Thị Bích Lụa", "Ngày sinh": "11/11/1994", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học sư phạm Tiếng Anh", "Chỗ ở hiện nay": "Tổ 5, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0353900384", "Chức vụ/Nhiệm vụ": "Tổ trưởng chuyên môn- GV Tiếng Anh- GVCN 7A3"},
-    {"Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật", "STT tổ": "3", "Họ và tên": "Trần Thị Anh", "Ngày sinh": "21/11/1993", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học sư phạm GDTC", "Chỗ ở hiện nay": "Tổ 20, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0365006857", "Chức vụ/Nhiệm vụ": "Tổ phó chuyên môn- GV GDTC- GVCN 8A4"},
-    {"Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật", "STT tổ": "4", "Họ và tên": "Lê Quỳnh Anh", "Ngày sinh": "14/08/1988", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học sư phạm Tiếng Anh", "Chỗ ở hiện nay": "Tổ 30, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0972413387", "Chức vụ/Nhiệm vụ": "GV Tiếng Anh"},
-    {"Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật", "STT tổ": "5", "Họ và tên": "Trần Thị Thanh Hải", "Ngày sinh": "16/05/1989", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Thạc sĩ ngôn ngữ Anh", "Chỗ ở hiện nay": "Tổ 25, Phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0989892475", "Chức vụ/Nhiệm vụ": "GV Tiếng Anh- GVCN 6A3"},
-    {"Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật", "STT tổ": "6", "Họ và tên": "Phan Thị Hồng", "Ngày sinh": "07/05/1985", "Dân tộc": "Tày", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học sư phạm Âm nhạc", "Chỗ ở hiện nay": "Tổ Cam Giá 13, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0768313413", "Chức vụ/Nhiệm vụ": "GV Nghệ thuật ( Âm nhạc)- TPT đội"},
-    {"Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật", "STT tổ": "7", "Họ và tên": "Nguyễn Thị Liên Hương", "Ngày sinh": "15/08/1979", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Thạc sĩ ngôn ngữ Anh", "Chỗ ở hiện nay": "Tổ 35, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0372931866", "Chức vụ/Nhiệm vụ": "GV Tiếng Anh"},
-    {"Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật", "STT tổ": "8", "Họ và tên": "Dương Ngọc Lan", "Ngày sinh": "21/11/1992", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học sư phạm Tiếng Anh", "Chỗ ở hiện nay": "Tổ 7, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0988953222", "Chức vụ/Nhiệm vụ": "GV Tiếng Anh- GVCN 9A4"},
-    {"Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật", "STT tổ": "9", "Họ và tên": "Phạm Thị Loan", "Ngày sinh": "13/5/1976", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học sư phạm Âm nhạc", "Chỗ ở hiện nay": "Tổ 2, phường Gia Sàng, tỉnh Thái Nguyên", "Số điện thoại": "0973834717", "Chức vụ/Nhiệm vụ": "GV Nghệ thuật ( Âm nhạc)"},
-    {"Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật", "STT tổ": "10", "Họ và tên": "Đào Thị Ngát", "Ngày sinh": "18/09/1973", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học sư phạm Tiếng Anh", "Chỗ ở hiện nay": "Tổ 20, phường Tích Lương, tỉnh Thái Nguyên.", "Số điện thoại": "0912867093", "Chức vụ/Nhiệm vụ": "GV Tiếng Anh"},
-    {"Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật", "STT tổ": "11", "Họ và tên": "Vũ Thị Tuyết Nhung", "Ngày sinh": "12/01/1977", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học sư phạm Âm nhạc", "Chỗ ở hiện nay": "Tổ 7, Phường Phan Đình Phùng, tinh Thái Nguyên", "Số điện thoại": "0376555531", "Chức vụ/Nhiệm vụ": "GV Nghệ thuật ( Âm nhạc)"},
-    {"Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật", "STT tổ": "12", "Họ và tên": "Trương Minh Quang", "Ngày sinh": "18/12/1977", "Dân tộc": "Kinh", "Giới tính": "Nam", "Trình độ chuyên môn": "Đại học sư phạm GDTC", "Chỗ ở hiện nay": "Tổ 25, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0983949000", "Chức vụ/Nhiệm vụ": "GV GDTC"},
-    {"Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật", "STT tổ": "13", "Họ và tên": "Ngô Thị Tân", "Ngày sinh": "13/11/1976", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học sư phạm GDTC", "Chỗ ở hiện nay": "Tổ 19, phường Tích Lương, tỉnh Thái Nguyên", "Số điện thoại": "0988686951", "Chức vụ/Nhiệm vụ": "GV GDTC"},
-    {"Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật", "STT tổ": "14", "Họ và tên": "Hoàng Anh Tuấn", "Ngày sinh": "23/12/1979", "Dân tộc": "Kinh", "Giới tính": "Nam", "Trình độ chuyên môn": "Đại học sư phạm Mĩ thuật", "Chỗ ở hiện nay": "Tổ 36, phường Phan Đình Phùng, tỉnh Thái Nguyên", "Số điện thoại": "0382326888", "Chức vụ/Nhiệm vụ": "GV Nghệ thuật ( Mĩ thuật)"},
-    {"Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật", "STT tổ": "15", "Họ và tên": "Trần Thảo My", "Ngày sinh": "16/9/1994", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học sư phạm Tiếng Anh", "Chỗ ở hiện nay": "Tổ 12, phường Linh Sơn, tỉnh Thái Nguyên", "Số điện thoại": "0346975625", "Chức vụ/Nhiệm vụ": "GV hợp đồng-235"},
-    {"Tổ/bộ phận": "Tổ Văn phòng", "STT tổ": "1", "Họ và tên": "Dương Thị Thái", "Ngày sinh": "22/08/1982", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Trung cấp điều dưỡng đa khoa- Trung cấp Y Sỹ", "Chỗ ở hiện nay": "Tổ 6, Phường Gia Sàng, Tỉnh Thái Nguyên", "Số điện thoại": "0378657389", "Chức vụ/Nhiệm vụ": "Nhân viên Y tế - Tổ trưởng"},
-    {"Tổ/bộ phận": "Tổ Văn phòng", "STT tổ": "2", "Họ và tên": "Phạm Thị Mơ", "Ngày sinh": "01/10/1988", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Cao đẳng điều dưỡng đa khoa- Trung cấp Y Sỹ", "Chỗ ở hiện nay": "Tổ 30, Phường Tích Lương, Tỉnh Thái Nguyên", "Số điện thoại": "0845614515", "Chức vụ/Nhiệm vụ": "Nhân viên y tế - Tổ phó"},
-    {"Tổ/bộ phận": "Tổ Văn phòng", "STT tổ": "3", "Họ và tên": "Hoàng Thị Huệ", "Ngày sinh": "02/02/1983", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học", "Chỗ ở hiện nay": "Tổ 16, Phường Tích Lương, Tỉnh Thái Nguyên", "Số điện thoại": "0988503383", "Chức vụ/Nhiệm vụ": "Nhân viên văn thư - Biệt phái UBND Phường Gia Sàng"},
-    {"Tổ/bộ phận": "Tổ Văn phòng", "STT tổ": "4", "Họ và tên": "Lê Thị Phương", "Ngày sinh": "15/07/1990", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Trung cấp y sỹ", "Chỗ ở hiện nay": "TDP Hoàng Tiến, Phường Bách Quang, Tỉnh Thái Nguyên", "Số điện thoại": "0382980866", "Chức vụ/Nhiệm vụ": "Nhân viên y tế"},
-    {"Tổ/bộ phận": "Tổ Văn phòng", "STT tổ": "5", "Họ và tên": "Kim Thị Tâm", "Ngày sinh": "10/08/1986", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học Kế toán, Luật", "Chỗ ở hiện nay": "Tổ Hương Sơn 9, Phường Gia Sàng, Tỉnh Thái Nguyên", "Số điện thoại": "0975873868", "Chức vụ/Nhiệm vụ": "Chuyên viên Quản trị công sở"},
-    {"Tổ/bộ phận": "Tổ Văn phòng", "STT tổ": "6", "Họ và tên": "Trần Thị Thu Thảo", "Ngày sinh": "01/03/1982", "Dân tộc": "Tày", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học CNTT", "Chỗ ở hiện nay": "Tổ 8, Phường Gia Sàng, Tỉnh Thái Nguyên", "Số điện thoại": "0988906563", "Chức vụ/Nhiệm vụ": "Nhân viên văn thư"},
-    {"Tổ/bộ phận": "Tổ Văn phòng", "STT tổ": "7", "Họ và tên": "Dương Thị Vân", "Ngày sinh": "28/08/1992", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học kế toán", "Chỗ ở hiện nay": "Tổ dân phố 29, Tích Lương, Thái Nguyên", "Số điện thoại": "0919950946", "Chức vụ/Nhiệm vụ": "Nhân viên kế toán"},
-    {"Tổ/bộ phận": "Tổ Văn phòng", "STT tổ": "8", "Họ và tên": "Hoàng Thị Hương", "Ngày sinh": "19/10/1978", "Dân tộc": "Tày", "Giới tính": "Nữ", "Trình độ chuyên môn": "Đại học kế toán", "Chỗ ở hiện nay": "Tổ 8, Phường Quyết Thắng, Tỉnh Thái Nguyên", "Số điện thoại": "0943939131", "Chức vụ/Nhiệm vụ": "Nhân viên Giáo vụ - HĐ 235"},
-    {"Tổ/bộ phận": "Tổ Văn phòng", "STT tổ": "9", "Họ và tên": "Nguyễn Thị Liễu", "Ngày sinh": "07/01/1992", "Dân tộc": "Kinh", "Giới tính": "Nữ", "Trình độ chuyên môn": "Cử nhân Lịch Sử", "Chỗ ở hiện nay": "Tổ 8, Phường Gia Sàng, Tỉnh Thái Nguyên", "Số điện thoại": "0353477868", "Chức vụ/Nhiệm vụ": "Nhân viên tư vấn tâm lý học đường - HĐ 235"}
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "1",
+      "Họ và tên": "Bùi Thị Nhíp",
+      "Ngày sinh": "09/3/1979",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 2, phường Tích Lương, tỉnh Thái Nguyên",
+      "Số điện thoại": "0888313303",
+      "Chức vụ/Nhiệm vụ": "PHT"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "2",
+      "Họ và tên": "Nguyễn Ngọc Bích",
+      "Ngày sinh": "06/08/1975",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 1, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0912381775",
+      "Chức vụ/Nhiệm vụ": "Tổ trưởng CM - GVCN 3A6"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "3",
+      "Họ và tên": "Vi Thị Nga",
+      "Ngày sinh": "30/10/1991",
+      "Dân tộc": "Mông",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 27, phường Linh Sơn, tỉnh Thái nguyên",
+      "Số điện thoại": "0971104822",
+      "Chức vụ/Nhiệm vụ": "Tổ phó CM - GVCN 2A2"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "4",
+      "Họ và tên": "Chu Hải Anh",
+      "Ngày sinh": "05/11/1980",
+      "Dân tộc": "Nùng",
+      "Giới tính": "Nam",
+      "Trình độ chuyên môn": "Đại học Sư phạm Mĩ thuật",
+      "Chỗ ở hiện nay": "Tổ 35 P. Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0975258649",
+      "Chức vụ/Nhiệm vụ": "GV Mĩ thuật"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "5",
+      "Họ và tên": "Trần Thị Hồng Anh",
+      "Ngày sinh": "14/03/1985",
+      "Dân tộc": "Nùng",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 18 phường Phan Đình Phùng tỉnh Thái Nguyên",
+      "Số điện thoại": "0393655531",
+      "Chức vụ/Nhiệm vụ": "GVCN 3A8"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "6",
+      "Họ và tên": "Nguyễn Thị Chiên",
+      "Ngày sinh": "01/9/1974",
+      "Dân tộc": "kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 25, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0912743008",
+      "Chức vụ/Nhiệm vụ": "GVCN 2A6"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "7",
+      "Họ và tên": "Tô Thị Đông",
+      "Ngày sinh": "28/02/1988",
+      "Dân tộc": "Nùng",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Xóm Trung Thành, xã Văn Lăng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0377039259",
+      "Chức vụ/Nhiệm vụ": "GVCN 2A7"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "8",
+      "Họ và tên": "Nguyễn Thi Thu Hà",
+      "Ngày sinh": "25/09/1973",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ Dân phố Hương Sơn 1, phường Gia Sàng,tỉnh Thái Nguyên",
+      "Số điện thoại": "0973642083",
+      "Chức vụ/Nhiệm vụ": "GVCN 3A2"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "9",
+      "Họ và tên": "Nguyễn Thị Thu Hà",
+      "Ngày sinh": "24/04/1973",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 13, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0854627168",
+      "Chức vụ/Nhiệm vụ": "Giáo viên buổi 2"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "10",
+      "Họ và tên": "Bùi Thị Hảo",
+      "Ngày sinh": "10/01/1994",
+      "Dân tộc": "Sán Dìu",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 71, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0969948597",
+      "Chức vụ/Nhiệm vụ": "GVCN 1A4"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "11",
+      "Họ và tên": "Hoàng Thị Thu Hằng",
+      "Ngày sinh": "14/12/1975",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 1, phường Gia Sàng, tỉnh Thái Nguyên.",
+      "Số điện thoại": "0913657662",
+      "Chức vụ/Nhiệm vụ": "GVCN 1A1"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "12",
+      "Họ và tên": "Nguyễn Thị Thu Hằng",
+      "Ngày sinh": "09/09/1979",
+      "Dân tộc": "Mường",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 88, Phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0967323125",
+      "Chức vụ/Nhiệm vụ": "GVCN 1A8"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "13",
+      "Họ và tên": "Nguyễn Thu Hằng",
+      "Ngày sinh": "23/1/1982",
+      "Dân tộc": "Tày",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Sư phạm Âm nhạc",
+      "Chỗ ở hiện nay": "Tổ 51, Phường Phan Đình Phùng, Tỉnh Thái Nguyên",
+      "Số điện thoại": "0986286231",
+      "Chức vụ/Nhiệm vụ": "GV Âm nhạc"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "14",
+      "Họ và tên": "Hứa Thu Hiền",
+      "Ngày sinh": "14/4/1988",
+      "Dân tộc": "Nùng",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 74, Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0917558244",
+      "Chức vụ/Nhiệm vụ": "GVCN 1A5"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "15",
+      "Họ và tên": "Nguyễn Thị Minh Huệ",
+      "Ngày sinh": "01/11/1978",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 20. P. Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0946326678",
+      "Chức vụ/Nhiệm vụ": "GVCN 3A1"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "16",
+      "Họ và tên": "Hà Thanh Huyền",
+      "Ngày sinh": "6/3/1989",
+      "Dân tộc": "Nùng",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 10, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0928902333",
+      "Chức vụ/Nhiệm vụ": "GVCN 3A7"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "17",
+      "Họ và tên": "Lê Thanh Hương",
+      "Ngày sinh": "01/12/1979",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Sư phạm Mĩ thuật",
+      "Chỗ ở hiện nay": "Tổ 85, P. Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0981695602",
+      "Chức vụ/Nhiệm vụ": "GV Mĩ thuật"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "18",
+      "Họ và tên": "Dương Thu Hường",
+      "Ngày sinh": "02/07/1975",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 26, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0919149375",
+      "Chức vụ/Nhiệm vụ": "GVCN 2A1"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "19",
+      "Họ và tên": "Nguyễn Thùy Linh",
+      "Ngày sinh": "10/10/1988",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 8, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0972697981",
+      "Chức vụ/Nhiệm vụ": "GVCN 1A2"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "20",
+      "Họ và tên": "Đặng Thị Nguyệt",
+      "Ngày sinh": "1/5/1994",
+      "Dân tộc": "Sán Dìu",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 62, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0984277023",
+      "Chức vụ/Nhiệm vụ": "GVCN 1A3"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "21",
+      "Họ và tên": "Lưu Vũ Huyền Nhung",
+      "Ngày sinh": "03/09/1985",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Sư phạm Âm nhạc",
+      "Chỗ ở hiện nay": "Tổ 3, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0976898818",
+      "Chức vụ/Nhiệm vụ": "GV âm nhạc"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "22",
+      "Họ và tên": "Bạch Thị Kim Oanh",
+      "Ngày sinh": "12/08/1972",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 2, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0914996659",
+      "Chức vụ/Nhiệm vụ": "GVCN 3A3"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "23",
+      "Họ và tên": "Trần Lan Phương",
+      "Ngày sinh": "18/07/1993",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 21, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0398608222",
+      "Chức vụ/Nhiệm vụ": "Giáo viên buổi 2"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "24",
+      "Họ và tên": "Nguyễn Thị Quỳnh",
+      "Ngày sinh": "15/8/1985",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 4, phường Linh Sơn, tỉnh Thái Nguyên",
+      "Số điện thoại": "0976897896",
+      "Chức vụ/Nhiệm vụ": "GVCN 2A4"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "25",
+      "Họ và tên": "Trần Xuân Quý",
+      "Ngày sinh": "24/12/1971",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nam",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 41 phường Phan Đình Phùng tỉnh Thái Nguyên",
+      "Số điện thoại": "0983804307",
+      "Chức vụ/Nhiệm vụ": "Giáo viên buổi 2"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "26",
+      "Họ và tên": "Lý Thu Thảo",
+      "Ngày sinh": "31/08/1994",
+      "Dân tộc": "Nùng",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Thôn Yến Lạc , Xã Na Rì, tỉnh Thái Nguyên",
+      "Số điện thoại": "0963107284",
+      "Chức vụ/Nhiệm vụ": "GVCN 2A8"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "27",
+      "Họ và tên": "Trần Lệ Thu",
+      "Ngày sinh": "20/11/1976",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 2, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0916527587",
+      "Chức vụ/Nhiệm vụ": "GVCN 1A6"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "28",
+      "Họ và tên": "Luân Thị Hoài Thương",
+      "Ngày sinh": "16/09/1990",
+      "Dân tộc": "Nùng",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 1, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0359005633",
+      "Chức vụ/Nhiệm vụ": "GVCN 2A3"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "29",
+      "Họ và tên": "Lý Thị Trang",
+      "Ngày sinh": "9/3/1990",
+      "Dân tộc": "Nùng",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 22, Phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0979297162",
+      "Chức vụ/Nhiệm vụ": "GVCN 1A7"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "30",
+      "Họ và tên": "Nguyễn Thị Huyền Trang",
+      "Ngày sinh": "26/8/1987",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 38, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0343757222",
+      "Chức vụ/Nhiệm vụ": "GVCN 2A5"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "31",
+      "Họ và tên": "Đặng Thị Xiêm",
+      "Ngày sinh": "15/09/1997",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 6, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0342578684",
+      "Chức vụ/Nhiệm vụ": "GVCN 3A5"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "32",
+      "Họ và tên": "Dương Ngọc Mai",
+      "Ngày sinh": "26/08/1995",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "TDP Phú Xá 2, phường Tích Lương, tỉnh Thái Nguyên",
+      "Số điện thoại": "0978345821",
+      "Chức vụ/Nhiệm vụ": "Giáo viên HĐ-235- GVCN 3A4"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "33",
+      "Họ và tên": "Chu Yến Nhi",
+      "Ngày sinh": "01/02/2000",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Xóm Lê Hồng Phong, Xã Phú Lương, tỉnh Thái Nguyên",
+      "Số điện thoại": "0327934087",
+      "Chức vụ/Nhiệm vụ": "Giáo viên HĐ-ĐMK"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 1, 2, 3",
+      "STT tổ": "34",
+      "Họ và tên": "Hoàng Hồng Thuý",
+      "Ngày sinh": "18/08/2003",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Thôn Lễ Nhượng, xã Lạng Giang, tỉnh Bắc Ninh",
+      "Số điện thoại": "0354345525",
+      "Chức vụ/Nhiệm vụ": "Giáo viên HĐ - 235"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "1",
+      "Họ và tên": "Trần Thu Hoài",
+      "Ngày sinh": "18/2/1977",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Thạc sĩ QLGD",
+      "Chỗ ở hiện nay": "Tổ dân phố 34, phường Tích Lương, tỉnh Thái Nguyên",
+      "Số điện thoại": "0913105286",
+      "Chức vụ/Nhiệm vụ": "PHT"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "2",
+      "Họ và tên": "Nguyễn Thị Huyền",
+      "Ngày sinh": "07/10/1989",
+      "Dân tộc": "Tày",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "TDP Cam Giá 4, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0988071244",
+      "Chức vụ/Nhiệm vụ": "Tổ trưởng CM - GVCN 5A3"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "3",
+      "Họ và tên": "Nguyễn Thị Hà Giang",
+      "Ngày sinh": "13/9/1996",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 38, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0962458747",
+      "Chức vụ/Nhiệm vụ": "Tổ phó CM - GVCN 5A2"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "4",
+      "Họ và tên": "Dương Ngọc Ánh",
+      "Ngày sinh": "08/11/1987",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nam",
+      "Trình độ chuyên môn": "Đại học Giáo dục Thể chất",
+      "Chỗ ở hiện nay": "Tổ 20, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0973036684",
+      "Chức vụ/Nhiệm vụ": "GV Giáo dục thể chất"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "5",
+      "Họ và tên": "Hứa Kim Chi",
+      "Ngày sinh": "04/01/1998",
+      "Dân tộc": "Tày",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Xóm Bộc Nhiêu, xã Trung Hội, tỉnh Thái Nguyên.",
+      "Số điện thoại": "0398114727",
+      "Chức vụ/Nhiệm vụ": "GVCN 5A6"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "6",
+      "Họ và tên": "Ân Tiến Dũng",
+      "Ngày sinh": "16/07/1989",
+      "Dân tộc": "Sán Dìu",
+      "Giới tính": "Nam",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Xóm Cầu Gai, xã Nam Hòa, tỉnh Thái Nguyên",
+      "Số điện thoại": "0979400914",
+      "Chức vụ/Nhiệm vụ": "GVCN 5A5"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "7",
+      "Họ và tên": "Nguyễn Thị Hải",
+      "Ngày sinh": "08/03/1987",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học khoa học thư viện",
+      "Chỗ ở hiện nay": "Tổ 21, phường Quan Triều, tỉnh Thái Nguyên",
+      "Số điện thoại": "0974123803",
+      "Chức vụ/Nhiệm vụ": "Nhân viên thư viện"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "8",
+      "Họ và tên": "Nguyễn Thị Hiền",
+      "Ngày sinh": "01/01/1979",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Sư phạm Tiếng Anh",
+      "Chỗ ở hiện nay": "Tổ 1, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0334169181",
+      "Chức vụ/Nhiệm vụ": "GV Tiếng Anh"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "9",
+      "Họ và tên": "Nguyễn Thị Kim Hoa",
+      "Ngày sinh": "21/8/1973",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 1, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0328949966",
+      "Chức vụ/Nhiệm vụ": "Giáo viên buổi 2"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "10",
+      "Họ và tên": "Lưu Thị Huệ",
+      "Ngày sinh": "23/08/1995",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 55, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0344473154",
+      "Chức vụ/Nhiệm vụ": "GVCN 4A5"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "11",
+      "Họ và tên": "Dương Thị Lan",
+      "Ngày sinh": "24/05/1977",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 10, phường Gia Sàng, tỉnh Thái Nguyên.",
+      "Số điện thoại": "0974425022",
+      "Chức vụ/Nhiệm vụ": "GVCN 4A6"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "12",
+      "Họ và tên": "Nguyễn Đàm Lâm",
+      "Ngày sinh": "01/9/1985",
+      "Dân tộc": "Tày",
+      "Giới tính": "Nam",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 2, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0973947380",
+      "Chức vụ/Nhiệm vụ": "GVCN 4A1"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "13",
+      "Họ và tên": "Nguyễn Thị Nga",
+      "Ngày sinh": "02/08/1983",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Công nghệ thông tin",
+      "Chỗ ở hiện nay": "Tổ 1, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0987687362",
+      "Chức vụ/Nhiệm vụ": "GV Tin học"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "14",
+      "Họ và tên": "Lê Thị Nhàn",
+      "Ngày sinh": "11/01/1977",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 12, phường Linh Sơn, tỉnh Thái Nguyên",
+      "Số điện thoại": "0967576824",
+      "Chức vụ/Nhiệm vụ": "GVCN 4A2"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "15",
+      "Họ và tên": "Trương Thị Hồng Nhung",
+      "Ngày sinh": "17/05/1972",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 10, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0978 662 578",
+      "Chức vụ/Nhiệm vụ": "GVCN 4A7"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "16",
+      "Họ và tên": "Nguyễn Thị Thanh Thảo",
+      "Ngày sinh": "31/3/1979",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Sư phạm Tiếng Anh",
+      "Chỗ ở hiện nay": "Tổ 2, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0969700825",
+      "Chức vụ/Nhiệm vụ": "GV Tiếng Anh"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "17",
+      "Họ và tên": "Vũ Thị Thi",
+      "Ngày sinh": "02/09/1973",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 16, Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0368868438",
+      "Chức vụ/Nhiệm vụ": "GVCN 5A4"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "18",
+      "Họ và tên": "Nguyễn Thị Thơm",
+      "Ngày sinh": "30/8/1979",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Sư phạm Tiếng Anh",
+      "Chỗ ở hiện nay": "Tổ 2, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "091 6994936",
+      "Chức vụ/Nhiệm vụ": "GV Tiếng Anh"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "19",
+      "Họ và tên": "Nguyễn Hà Thu",
+      "Ngày sinh": "28/03/1989",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Sư phạm Tiếng Anh",
+      "Chỗ ở hiện nay": "Tổ 21, phường Tích Lương, tỉnh Thái Nguyên",
+      "Số điện thoại": "0374700233",
+      "Chức vụ/Nhiệm vụ": "GV Tiếng Anh"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "20",
+      "Họ và tên": "Ngô Minh Thuỳ",
+      "Ngày sinh": "22/10/1980",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 43, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0979581588",
+      "Chức vụ/Nhiệm vụ": "GVCN 5A7"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "21",
+      "Họ và tên": "Nguyễn Thị Thu Thương",
+      "Ngày sinh": "24/5/1988",
+      "Dân tộc": "Nùng",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học khoa học thư viện",
+      "Chỗ ở hiện nay": "Tổ 38, phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0972517405",
+      "Chức vụ/Nhiệm vụ": "Nhân viên thư viện"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "22",
+      "Họ và tên": "Trần Thu Trang",
+      "Ngày sinh": "7/5/1995",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Thạc sĩ Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 25, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0965539958",
+      "Chức vụ/Nhiệm vụ": "GVCN 4A4"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "23",
+      "Họ và tên": "Nguyễn Thị Thu Trà",
+      "Ngày sinh": "15/8/1982",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Công nghệ thông tin",
+      "Chỗ ở hiện nay": "Tổ 17, phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0971785999",
+      "Chức vụ/Nhiệm vụ": "GV Tin học"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "24",
+      "Họ và tên": "Đoàn Thanh Tuấn",
+      "Ngày sinh": "15/9/1983",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nam",
+      "Trình độ chuyên môn": "Đại học Giáo dục Thể chất",
+      "Chỗ ở hiện nay": "Tổ 45, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0969950951",
+      "Chức vụ/Nhiệm vụ": "GV Giáo dục thể chất"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "25",
+      "Họ và tên": "Nguyễn Thị Thanh Xuân",
+      "Ngày sinh": "30/11/1973",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 58, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0971218918",
+      "Chức vụ/Nhiệm vụ": "GVCN 5A1"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "26",
+      "Họ và tên": "Nguyễn Quỳnh Anh",
+      "Ngày sinh": "05/11/1997",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 19, phường Tích Lương, tỉnh Thái Nguyên",
+      "Số điện thoại": "0965786511",
+      "Chức vụ/Nhiệm vụ": "GV hợp đồng- 235- GVCN 4A3"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "27",
+      "Họ và tên": "Vũ Minh Hiếu",
+      "Ngày sinh": "02/11/1997",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nam",
+      "Trình độ chuyên môn": "Đại học Sư phạm Tiếng Anh",
+      "Chỗ ở hiện nay": "Tổ 9, Phường Gia Sàng, Tỉnh Thái Nguyên",
+      "Số điện thoại": "0988597097",
+      "Chức vụ/Nhiệm vụ": "Giáo viên HĐ - ĐMK"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "28",
+      "Họ và tên": "Nguyễn Huy Hoàng",
+      "Ngày sinh": "01/01/2001",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nam",
+      "Trình độ chuyên môn": "Đại học Giáo dục Thể chất",
+      "Chỗ ở hiện nay": "Thôn Công Tum, Xã Tân Kỳ, Tỉnh Thái Nguyên",
+      "Số điện thoại": "0392189886",
+      "Chức vụ/Nhiệm vụ": "GV hợp đồng- 235"
+    },
+    {
+      "Tổ/bộ phận": "Tổ 4, 5",
+      "STT tổ": "29",
+      "Họ và tên": "Vũ Thị Loan",
+      "Ngày sinh": "17/11/1995",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Giáo dục Tiểu học",
+      "Chỗ ở hiện nay": "Tổ 19, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0867626299",
+      "Chức vụ/Nhiệm vụ": "Giáo viên HĐ - ĐMK"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "1",
+      "Họ và tên": "Nguyễn Hải Yến",
+      "Ngày sinh": "24/3/1985",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Thạc sĩ Sinh học",
+      "Chỗ ở hiện nay": "Xóm Hải Hà, Xã Văn Hán, tỉnh Thái Nguyên",
+      "Số điện thoại": "0981262598",
+      "Chức vụ/Nhiệm vụ": "Tổ trưởng chuyên môn - GVCN 6A2"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "2",
+      "Họ và tên": "Dương Thị Hương",
+      "Ngày sinh": "15/07/1988",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Toán - Tin",
+      "Chỗ ở hiện nay": "Tổ 7, Phường Gia Sàng, Tỉnh Thái Nguyên",
+      "Số điện thoại": "0977997184",
+      "Chức vụ/Nhiệm vụ": "Tổ phó chuyên môn - GVCN 6A7"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "3",
+      "Họ và tên": "Dương Thị Kiều Anh",
+      "Ngày sinh": "08/12/1978",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Toán - Lí",
+      "Chỗ ở hiện nay": "Tổ 9, Phường Tích Lương, tỉnh Thái Nguyên",
+      "Số điện thoại": "0988708751",
+      "Chức vụ/Nhiệm vụ": "Giáo viên biên chế"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "4",
+      "Họ và tên": "Nguyễn Ngọc Anh",
+      "Ngày sinh": "14/12/1982",
+      "Dân tộc": "Tày",
+      "Giới tính": "Nam",
+      "Trình độ chuyên môn": "Thạc sĩ Lí",
+      "Chỗ ở hiện nay": "TDP 91, Phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0912196058",
+      "Chức vụ/Nhiệm vụ": "Giáo viên biên chế"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "5",
+      "Họ và tên": "Phan Thị Hà",
+      "Ngày sinh": "05/02/1987",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Sinh - Hoá",
+      "Chỗ ở hiện nay": "TDP 3, Phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0987026860",
+      "Chức vụ/Nhiệm vụ": "Giáo viên biên chế - GVCN 8A5"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "6",
+      "Họ và tên": "Lê Thị Hồng",
+      "Ngày sinh": "04/10/1981",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Toán",
+      "Chỗ ở hiện nay": "Tổ 16, Phường Phan đình Phùng tỉnh Thái Nguyên",
+      "Số điện thoại": "0886789656",
+      "Chức vụ/Nhiệm vụ": "Giáo viên biên chế - GVCN 6A1"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "7",
+      "Họ và tên": "Nguyễn Thị Hoàng Nguyên",
+      "Ngày sinh": "16/12/1986",
+      "Dân tộc": "Nùng",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Tin",
+      "Chỗ ở hiện nay": "Tổ 2, Phường Tích Lương. tỉnh Thái Nguyên",
+      "Số điện thoại": "0862254828",
+      "Chức vụ/Nhiệm vụ": "Giáo viên biên chế - GVCN 8A1"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "8",
+      "Họ và tên": "Phạm Hữu Phúc",
+      "Ngày sinh": "16/06/1981",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nam",
+      "Trình độ chuyên môn": "Đại học Sinh - GDTC",
+      "Chỗ ở hiện nay": "TDP 40, Phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0975488128",
+      "Chức vụ/Nhiệm vụ": "Giáo viên biên chế"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "9",
+      "Họ và tên": "Nguyễn Lệ Quyên",
+      "Ngày sinh": "23/06/1994",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Thạc sĩ Toán",
+      "Chỗ ở hiện nay": "TDP 3, Phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0388772306",
+      "Chức vụ/Nhiệm vụ": "Giáo viên biên chế"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "10",
+      "Họ và tên": "Nguyễn Thị Thu",
+      "Ngày sinh": "11/08/1985",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Văn",
+      "Chỗ ở hiện nay": "Tổ 31, Phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0975025284",
+      "Chức vụ/Nhiệm vụ": "Nhân viên thiết bị"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "11",
+      "Họ và tên": "Lê Thị Thanh Thuỷ",
+      "Ngày sinh": "03/02/1991",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Thạc sĩ Hoá",
+      "Chỗ ở hiện nay": "Tổ 3, Phường Quan Triều, Tỉnh Thái Nguyên",
+      "Số điện thoại": "0356235644",
+      "Chức vụ/Nhiệm vụ": "Giáo viên biên chế"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "12",
+      "Họ và tên": "Ngô Thị Thu Thuỷ",
+      "Ngày sinh": "20/02/1980",
+      "Dân tộc": "Nùng",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Thạc sĩ Toán",
+      "Chỗ ở hiện nay": "Tổ 10, Phường Phan đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0912926588",
+      "Chức vụ/Nhiệm vụ": "Giáo viên biên chế - GVCN 8A2"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "13",
+      "Họ và tên": "Nguyễn Thị Đoan Trang",
+      "Ngày sinh": "23/04/1973",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Toán",
+      "Chỗ ở hiện nay": "Tổ 48, Phường Phan Đình Phường, tinh Thái Nguyên",
+      "Số điện thoại": "0565860888",
+      "Chức vụ/Nhiệm vụ": "Giáo viên biên chế"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "14",
+      "Họ và tên": "Dương Thị Uyên",
+      "Ngày sinh": "26/04/1985",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Toán - Tin",
+      "Chỗ ở hiện nay": "Tổ 9 Phường Phan đình Phùng tỉnh Thái Nguyên",
+      "Số điện thoại": "0915768225",
+      "Chức vụ/Nhiệm vụ": "Giáo viên biên chế - GVCN 9A7"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "15",
+      "Họ và tên": "Bùi Ngọc Viễn",
+      "Ngày sinh": "03/08/1984",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nam",
+      "Trình độ chuyên môn": "Đại học KHTN",
+      "Chỗ ở hiện nay": "Tổ 18, Phường Linh Sơn, tỉnh Thái Nguyên",
+      "Số điện thoại": "0982804504",
+      "Chức vụ/Nhiệm vụ": "Giáo viên biên chế - GVCN 9A1"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "16",
+      "Họ và tên": "Đỗ Thị Thu Hiền",
+      "Ngày sinh": "30/12/1996",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Thạc sĩ Toán",
+      "Chỗ ở hiện nay": "Tổ 21, Phường Tích Lương, Thái Nguyên",
+      "Số điện thoại": "0333063807",
+      "Chức vụ/Nhiệm vụ": "GV hợp đồng- 235 - GVCN 7A6"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "17",
+      "Họ và tên": "Thân Thị Hường",
+      "Ngày sinh": "03/04/2001",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Toán",
+      "Chỗ ở hiện nay": "Xã Phúc Hoà-tỉnh Bắc Ninh",
+      "Số điện thoại": "0356308856",
+      "Chức vụ/Nhiệm vụ": "GV hợp đồng- 235 - GVCN 7A4"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "18",
+      "Họ và tên": "Nguyễn Thị Thùy Linh",
+      "Ngày sinh": "14/10/1988",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Toán",
+      "Chỗ ở hiện nay": "Tổ 1, Phường Tích Lương, tỉnh Thái Nguyên",
+      "Số điện thoại": "0962511436",
+      "Chức vụ/Nhiệm vụ": "GV hợp đồng- 235"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHTN",
+      "STT tổ": "19",
+      "Họ và tên": "Lê Minh Ngọc",
+      "Ngày sinh": "14/08/1996",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nam",
+      "Trình độ chuyên môn": "Đại học Hoá",
+      "Chỗ ở hiện nay": "Tổ 25, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0389508110",
+      "Chức vụ/Nhiệm vụ": "GV hợp đồng- 235"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "1",
+      "Họ và tên": "Nguyễn Thị Hồng Vân",
+      "Ngày sinh": "12/11/1973",
+      "Dân tộc": "Tày",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Ngữ văn",
+      "Chỗ ở hiện nay": "Tổ 31- Phường Phan Đình Phùng- Tỉnh Thái Nguyên",
+      "Số điện thoại": "0986087367",
+      "Chức vụ/Nhiệm vụ": "Phó Hiệu trưởng"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "2",
+      "Họ và tên": "Đào Thị Vân Anh",
+      "Ngày sinh": "12/05/1984",
+      "Dân tộc": "Tày",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Ngữ văn",
+      "Chỗ ở hiện nay": "Tổ 30. Hoàng Văn Thụ",
+      "Số điện thoại": "0982708666",
+      "Chức vụ/Nhiệm vụ": "Tổ trưởng CM - Giáo viên - GVCN 7A1"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "3",
+      "Họ và tên": "Trần Thị Thanh Xuyên",
+      "Ngày sinh": "22/10/1990",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Thạc sĩ Lịch sử",
+      "Chỗ ở hiện nay": "Tổ 1, phường Gia Sàng",
+      "Số điện thoại": "0968018862",
+      "Chức vụ/Nhiệm vụ": "Tổ phó CM - Giáo viên - GVCN 7A5"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "4",
+      "Họ và tên": "Nguyễn Thị Hạnh",
+      "Ngày sinh": "04/09/1982",
+      "Dân tộc": "Tày",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Ngữ văn",
+      "Chỗ ở hiện nay": "Tổ 1 , phường Quyết Thắng",
+      "Số điện thoại": "0982953468",
+      "Chức vụ/Nhiệm vụ": "Giáo viên"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "5",
+      "Họ và tên": "Nguyễn Thị Khánh Hiền",
+      "Ngày sinh": "01/ 06/ 1980",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Văn",
+      "Chỗ ở hiện nay": "Tổ 23, phường Quan Triều",
+      "Số điện thoại": "0962050206",
+      "Chức vụ/Nhiệm vụ": "Giáo viên - GVCN 6A6"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "6",
+      "Họ và tên": "Trần Thị Thu Hoài",
+      "Ngày sinh": "06/03/1983",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Địa Lí",
+      "Chỗ ở hiện nay": "Tổ 40, phường Phan Đình Phùng",
+      "Số điện thoại": "0372421788",
+      "Chức vụ/Nhiệm vụ": "Giáo viên - GVCN 6A5"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "7",
+      "Họ và tên": "Trần Thị Hương",
+      "Ngày sinh": "14/06/1990",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Văn - Địa",
+      "Chỗ ở hiện nay": "TDP Hương Sơn 2, phường Gia Sàng",
+      "Số điện thoại": "989557191",
+      "Chức vụ/Nhiệm vụ": "Giáo viên"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "8",
+      "Họ và tên": "Nguyễn Thị Kiều",
+      "Ngày sinh": "15/03/1981",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Ngữ văn",
+      "Chỗ ở hiện nay": "Tổ 1, phường Gia Sàng",
+      "Số điện thoại": "0988686294",
+      "Chức vụ/Nhiệm vụ": "Giáo viên - GVCN 9A6"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "9",
+      "Họ và tên": "Nguyễn Thị Thuỳ Linh",
+      "Ngày sinh": "02/01/1983",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Thạc sĩ Ngữ văn",
+      "Chỗ ở hiện nay": "Tổ 40, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0983155636",
+      "Chức vụ/Nhiệm vụ": "Giáo viên - GVCN 6A4"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "10",
+      "Họ và tên": "Hà Thị Phương Loan",
+      "Ngày sinh": "28/04/1984",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Ngữ văn",
+      "Chỗ ở hiện nay": "Tổ 14 phường Tích Lương",
+      "Số điện thoại": "0339125886",
+      "Chức vụ/Nhiệm vụ": "Giáo viên - GVCN 9A5"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "11",
+      "Họ và tên": "Đinh Thị Thanh Nam",
+      "Ngày sinh": "18/08/1978",
+      "Dân tộc": "kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "ĐH GDCD",
+      "Chỗ ở hiện nay": "Tổ 30, Phan Đình Phùng",
+      "Số điện thoại": "0979852595",
+      "Chức vụ/Nhiệm vụ": "GV - GVCN 9A2"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "12",
+      "Họ và tên": "Nguyễn Thị Anh Ngọc",
+      "Ngày sinh": "17/07/1993",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Th.s Văn học Việt Nam",
+      "Chỗ ở hiện nay": "Tổ 8-phường Phan đình Phùng tỉnh Thái Nguyên",
+      "Số điện thoại": "0353563628",
+      "Chức vụ/Nhiệm vụ": "Giáo viên"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "13",
+      "Họ và tên": "Đào Thị Phương Nhung",
+      "Ngày sinh": "08/11/1981",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Ngữ văn",
+      "Chỗ ở hiện nay": "Tổ 32, phường Phan Đình Phùng",
+      "Số điện thoại": "0855230567",
+      "Chức vụ/Nhiệm vụ": "Giáo viên - GVCN 8A6"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "14",
+      "Họ và tên": "Lê Khắc Phúc",
+      "Ngày sinh": "01/04/1980",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nam",
+      "Trình độ chuyên môn": "Đại học Ngữ văn",
+      "Chỗ ở hiện nay": "Tổ Quyết Thắng,Phường Bách Quang",
+      "Số điện thoại": "0915662596",
+      "Chức vụ/Nhiệm vụ": "Giáo viên - GVCN 8A3"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "15",
+      "Họ và tên": "Mai Phương Thảo",
+      "Ngày sinh": "12/7/1995",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Văn- Địa",
+      "Chỗ ở hiện nay": "Tổ 12, phường Phan Đình Phùng",
+      "Số điện thoại": "0389592666",
+      "Chức vụ/Nhiệm vụ": "Giáo viên"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "16",
+      "Họ và tên": "Vương Thị Thủy",
+      "Ngày sinh": "05/11/1987",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Văn sử",
+      "Chỗ ở hiện nay": "Tổ 29, phường Phan Đình Phùng",
+      "Số điện thoại": "0359277131",
+      "Chức vụ/Nhiệm vụ": "Giáo viên - GVCN 7A2"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "17",
+      "Họ và tên": "Hoàng Thị Ngọc Trâm",
+      "Ngày sinh": "06/01/2000",
+      "Dân tộc": "Tày",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Địa lí",
+      "Chỗ ở hiện nay": "Tổ 2, Phường Quan Triều, tỉnh Thái Nguyên",
+      "Số điện thoại": "0834614568",
+      "Chức vụ/Nhiệm vụ": "Giáo viên"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "18",
+      "Họ và tên": "Ma Thị Uyên",
+      "Ngày sinh": "25/12/1998",
+      "Dân tộc": "Tày",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Th.s Văn học Việt Nam",
+      "Chỗ ở hiện nay": "xã Minh Quang, Tuyên Quang",
+      "Số điện thoại": "0329089191",
+      "Chức vụ/Nhiệm vụ": "Giáo viên"
+    },
+    {
+      "Tổ/bộ phận": "Tổ KHXH",
+      "STT tổ": "19",
+      "Họ và tên": "Phạm Thị Bảo Yến",
+      "Ngày sinh": "08/9/1992",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Th.s Lịch sử",
+      "Chỗ ở hiện nay": "Tổ 9, phường Tích Lương, tỉnh Thái Nguyên",
+      "Số điện thoại": "0378656414",
+      "Chức vụ/Nhiệm vụ": "Giáo viên"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật",
+      "STT tổ": "1",
+      "Họ và tên": "Bùi Thị Thanh Hoàn",
+      "Ngày sinh": "03/04/1975",
+      "Dân tộc": "Mường",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "ĐHSP tiếng Anh",
+      "Chỗ ở hiện nay": "Tổ 12, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0967705566",
+      "Chức vụ/Nhiệm vụ": "Hiệu trưởng"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật",
+      "STT tổ": "2",
+      "Họ và tên": "Ninh Thị Bích Lụa",
+      "Ngày sinh": "11/11/1994",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học sư phạm Tiếng Anh",
+      "Chỗ ở hiện nay": "Tổ 5, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0353900384",
+      "Chức vụ/Nhiệm vụ": "Tổ trưởng chuyên môn- GV Tiếng Anh- GVCN 7A3"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật",
+      "STT tổ": "3",
+      "Họ và tên": "Trần Thị Anh",
+      "Ngày sinh": "21/11/1993",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học sư phạm GDTC",
+      "Chỗ ở hiện nay": "Tổ 20, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0365006857",
+      "Chức vụ/Nhiệm vụ": "Tổ phó chuyên môn- GV GDTC- GVCN 8A4"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật",
+      "STT tổ": "4",
+      "Họ và tên": "Lê Quỳnh Anh",
+      "Ngày sinh": "14/08/1988",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học sư phạm Tiếng Anh",
+      "Chỗ ở hiện nay": "Tổ 30, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0972413387",
+      "Chức vụ/Nhiệm vụ": "GV Tiếng Anh"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật",
+      "STT tổ": "5",
+      "Họ và tên": "Trần Thị Thanh Hải",
+      "Ngày sinh": "16/05/1989",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Thạc sĩ ngôn ngữ Anh",
+      "Chỗ ở hiện nay": "Tổ 25, Phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0989892475",
+      "Chức vụ/Nhiệm vụ": "GV Tiếng Anh- GVCN 6A3"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật",
+      "STT tổ": "6",
+      "Họ và tên": "Phan Thị Hồng",
+      "Ngày sinh": "07/05/1985",
+      "Dân tộc": "Tày",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học sư phạm Âm nhạc",
+      "Chỗ ở hiện nay": "Tổ Cam Giá 13, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0768313413",
+      "Chức vụ/Nhiệm vụ": "GV Nghệ thuật ( Âm nhạc)- TPT đội"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật",
+      "STT tổ": "7",
+      "Họ và tên": "Nguyễn Thị Liên Hương",
+      "Ngày sinh": "15/08/1979",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Thạc sĩ ngôn ngữ Anh",
+      "Chỗ ở hiện nay": "Tổ 35, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0372931866",
+      "Chức vụ/Nhiệm vụ": "GV Tiếng Anh"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật",
+      "STT tổ": "8",
+      "Họ và tên": "Dương Ngọc Lan",
+      "Ngày sinh": "21/11/1992",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học sư phạm Tiếng Anh",
+      "Chỗ ở hiện nay": "Tổ 7, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0988953222",
+      "Chức vụ/Nhiệm vụ": "GV Tiếng Anh- GVCN 9A4"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật",
+      "STT tổ": "9",
+      "Họ và tên": "Phạm Thị Loan",
+      "Ngày sinh": "13/5/1976",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học sư phạm Âm nhạc",
+      "Chỗ ở hiện nay": "Tổ 2, phường Gia Sàng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0973834717",
+      "Chức vụ/Nhiệm vụ": "GV Nghệ thuật ( Âm nhạc)"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật",
+      "STT tổ": "10",
+      "Họ và tên": "Đào Thị Ngát",
+      "Ngày sinh": "18/09/1973",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học sư phạm Tiếng Anh",
+      "Chỗ ở hiện nay": "Tổ 20, phường Tích Lương, tỉnh Thái Nguyên.",
+      "Số điện thoại": "0912867093",
+      "Chức vụ/Nhiệm vụ": "GV Tiếng Anh"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật",
+      "STT tổ": "11",
+      "Họ và tên": "Vũ Thị Tuyết Nhung",
+      "Ngày sinh": "12/01/1977",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học sư phạm Âm nhạc",
+      "Chỗ ở hiện nay": "Tổ 7, Phường Phan Đình Phùng, tinh Thái Nguyên",
+      "Số điện thoại": "0376555531",
+      "Chức vụ/Nhiệm vụ": "GV Nghệ thuật ( Âm nhạc)"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật",
+      "STT tổ": "12",
+      "Họ và tên": "Trương Minh Quang",
+      "Ngày sinh": "18/12/1977",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nam",
+      "Trình độ chuyên môn": "Đại học sư phạm GDTC",
+      "Chỗ ở hiện nay": "Tổ 25, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0983949000",
+      "Chức vụ/Nhiệm vụ": "GV GDTC"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật",
+      "STT tổ": "13",
+      "Họ và tên": "Ngô Thị Tân",
+      "Ngày sinh": "13/11/1976",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học sư phạm GDTC",
+      "Chỗ ở hiện nay": "Tổ 19, phường Tích Lương, tỉnh Thái Nguyên",
+      "Số điện thoại": "0988686951",
+      "Chức vụ/Nhiệm vụ": "GV GDTC"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật",
+      "STT tổ": "14",
+      "Họ và tên": "Hoàng Anh Tuấn",
+      "Ngày sinh": "23/12/1979",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nam",
+      "Trình độ chuyên môn": "Đại học sư phạm Mĩ thuật",
+      "Chỗ ở hiện nay": "Tổ 36, phường Phan Đình Phùng, tỉnh Thái Nguyên",
+      "Số điện thoại": "0382326888",
+      "Chức vụ/Nhiệm vụ": "GV Nghệ thuật ( Mĩ thuật)"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Ngoại ngữ – GDTC – Nghệ thuật",
+      "STT tổ": "15",
+      "Họ và tên": "Trần Thảo My",
+      "Ngày sinh": "16/9/1994",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học sư phạm Tiếng Anh",
+      "Chỗ ở hiện nay": "Tổ 12, phường Linh Sơn, tỉnh Thái Nguyên",
+      "Số điện thoại": "0346975625",
+      "Chức vụ/Nhiệm vụ": "GV hợp đồng-235"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Văn phòng",
+      "STT tổ": "1",
+      "Họ và tên": "Dương Thị Thái",
+      "Ngày sinh": "22/08/1982",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Trung cấp điều dưỡng đa khoa- Trung cấp Y Sỹ",
+      "Chỗ ở hiện nay": "Tổ 6, Phường Gia Sàng, Tỉnh Thái Nguyên",
+      "Số điện thoại": "0378657389",
+      "Chức vụ/Nhiệm vụ": "Nhân viên Y tế - Tổ trưởng"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Văn phòng",
+      "STT tổ": "2",
+      "Họ và tên": "Phạm Thị Mơ",
+      "Ngày sinh": "01/10/1988",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Cao đẳng điều dưỡng đa khoa- Trung cấp Y Sỹ",
+      "Chỗ ở hiện nay": "Tổ 30, Phường Tích Lương, Tỉnh Thái Nguyên",
+      "Số điện thoại": "0845614515",
+      "Chức vụ/Nhiệm vụ": "Nhân viên y tế - Tổ phó"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Văn phòng",
+      "STT tổ": "3",
+      "Họ và tên": "Hoàng Thị Huệ",
+      "Ngày sinh": "02/02/1983",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học",
+      "Chỗ ở hiện nay": "Tổ 16, Phường Tích Lương, Tỉnh Thái Nguyên",
+      "Số điện thoại": "0988503383",
+      "Chức vụ/Nhiệm vụ": "Nhân viên văn thư - Biệt phái UBND Phường Gia Sàng"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Văn phòng",
+      "STT tổ": "4",
+      "Họ và tên": "Lê Thị Phương",
+      "Ngày sinh": "15/07/1990",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Trung cấp y sỹ",
+      "Chỗ ở hiện nay": "TDP Hoàng Tiến, Phường Bách Quang, Tỉnh Thái Nguyên",
+      "Số điện thoại": "0382980866",
+      "Chức vụ/Nhiệm vụ": "Nhân viên y tế"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Văn phòng",
+      "STT tổ": "5",
+      "Họ và tên": "Kim Thị Tâm",
+      "Ngày sinh": "10/08/1986",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học Kế toán, Luật",
+      "Chỗ ở hiện nay": "Tổ Hương Sơn 9, Phường Gia Sàng, Tỉnh Thái Nguyên",
+      "Số điện thoại": "0975873868",
+      "Chức vụ/Nhiệm vụ": "Chuyên viên Quản trị công sở"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Văn phòng",
+      "STT tổ": "6",
+      "Họ và tên": "Trần Thị Thu Thảo",
+      "Ngày sinh": "01/03/1982",
+      "Dân tộc": "Tày",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học CNTT",
+      "Chỗ ở hiện nay": "Tổ 8, Phường Gia Sàng, Tỉnh Thái Nguyên",
+      "Số điện thoại": "0988906563",
+      "Chức vụ/Nhiệm vụ": "Nhân viên văn thư"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Văn phòng",
+      "STT tổ": "7",
+      "Họ và tên": "Dương Thị Vân",
+      "Ngày sinh": "28/08/1992",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học kế toán",
+      "Chỗ ở hiện nay": "Tổ dân phố 29, Tích Lương, Thái Nguyên",
+      "Số điện thoại": "0919950946",
+      "Chức vụ/Nhiệm vụ": "Nhân viên kế toán"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Văn phòng",
+      "STT tổ": "8",
+      "Họ và tên": "Hoàng Thị Hương",
+      "Ngày sinh": "19/10/1978",
+      "Dân tộc": "Tày",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Đại học kế toán",
+      "Chỗ ở hiện nay": "Tổ 8, Phường Quyết Thắng, Tỉnh Thái Nguyên",
+      "Số điện thoại": "0943939131",
+      "Chức vụ/Nhiệm vụ": "Nhân viên Giáo vụ - HĐ 235"
+    },
+    {
+      "Tổ/bộ phận": "Tổ Văn phòng",
+      "STT tổ": "9",
+      "Họ và tên": "Nguyễn Thị Liễu",
+      "Ngày sinh": "07/01/1992",
+      "Dân tộc": "Kinh",
+      "Giới tính": "Nữ",
+      "Trình độ chuyên môn": "Cử nhân Lịch Sử",
+      "Chỗ ở hiện nay": "Tổ 8, Phường Gia Sàng, Tỉnh Thái Nguyên",
+      "Số điện thoại": "0353477868",
+      "Chức vụ/Nhiệm vụ": "Nhân viên tư vấn tâm lý học đường - HĐ 235"
+    }
   ],
   "classes": [
-    {"className": "1A1", "grade": 1, "level": "Tiểu học", "campus": "Trường chính", "total": 35, "male": 19, "ethnic": 6, "ethnicFemale": 2, "semiBoarding": 35, "disabled": 0, "gvcnName": "Hoàng Thị Thu Hằng"},
-    {"className": "1A2", "grade": 1, "level": "Tiểu học", "campus": "Trường chính", "total": 35, "male": 18, "ethnic": 6, "ethnicFemale": 3, "semiBoarding": 33, "disabled": 0, "gvcnName": "Nguyễn Thùy Linh"},
-    {"className": "1A3", "grade": 1, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 26, "male": 13, "ethnic": 6, "ethnicFemale": 4, "semiBoarding": 26, "disabled": 0, "gvcnName": "Đặng Thị Nguyệt"},
-    {"className": "1A4", "grade": 1, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 26, "male": 14, "ethnic": 6, "ethnicFemale": 3, "semiBoarding": 25, "disabled": 0, "gvcnName": "Bùi Thị Hảo"},
-    {"className": "1A5", "grade": 1, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 26, "male": 13, "ethnic": 3, "ethnicFemale": 1, "semiBoarding": 26, "disabled": 1, "gvcnName": "Hứa Thu Hiền"},
-    {"className": "1A6", "grade": 1, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 27, "male": 14, "ethnic": 9, "ethnicFemale": 4, "semiBoarding": 27, "disabled": 1, "gvcnName": "Trần Lệ Thu"},
-    {"className": "1A7", "grade": 1, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 27, "male": 13, "ethnic": 5, "ethnicFemale": 3, "semiBoarding": 26, "disabled": 0, "gvcnName": "Lý Thị Trang"},
-    {"className": "1A8", "grade": 1, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 26, "male": 12, "ethnic": 6, "ethnicFemale": 5, "semiBoarding": 26, "disabled": 1, "gvcnName": "Nguyễn Thị Thu Hằng"},
-    {"className": "2A1", "grade": 2, "level": "Tiểu học", "campus": "Trường chính", "total": 35, "male": 14, "ethnic": 7, "ethnicFemale": 3, "semiBoarding": 35, "disabled": 0, "gvcnName": "Dương Thu Hường"},
-    {"className": "2A2", "grade": 2, "level": "Tiểu học", "campus": "Trường chính", "total": 35, "male": 13, "ethnic": 8, "ethnicFemale": 6, "semiBoarding": 34, "disabled": 0, "gvcnName": "Vi Thị Nga"},
-    {"className": "2A3", "grade": 2, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 28, "male": 14, "ethnic": 7, "ethnicFemale": 5, "semiBoarding": 27, "disabled": 0, "gvcnName": "Luân Thị Hoài Thương"},
-    {"className": "2A4", "grade": 2, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 30, "male": 15, "ethnic": 12, "ethnicFemale": 7, "semiBoarding": 29, "disabled": 0, "gvcnName": "Nguyễn Thị Quỳnh"},
-    {"className": "2A5", "grade": 2, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 29, "male": 16, "ethnic": 8, "ethnicFemale": 4, "semiBoarding": 29, "disabled": 0, "gvcnName": "Nguyễn Thị Huyền Trang"},
-    {"className": "2A6", "grade": 2, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 29, "male": 15, "ethnic": 11, "ethnicFemale": 7, "semiBoarding": 28, "disabled": 1, "gvcnName": "Nguyễn Thị Chiên"},
-    {"className": "2A7", "grade": 2, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 28, "male": 14, "ethnic": 12, "ethnicFemale": 4, "semiBoarding": 26, "disabled": 0, "gvcnName": "Tô Thị Đông"},
-    {"className": "2A8", "grade": 2, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 28, "male": 13, "ethnic": 8, "ethnicFemale": 4, "semiBoarding": 25, "disabled": 0, "gvcnName": "Lý Thu Thảo"},
-    {"className": "3A1", "grade": 3, "level": "Tiểu học", "campus": "Trường chính", "total": 35, "male": 13, "ethnic": 6, "ethnicFemale": 2, "semiBoarding": 33, "disabled": 0, "gvcnName": "Nguyễn Thị Minh Huệ"},
-    {"className": "3A2", "grade": 3, "level": "Tiểu học", "campus": "Trường chính", "total": 35, "male": 16, "ethnic": 8, "ethnicFemale": 6, "semiBoarding": 35, "disabled": 0, "gvcnName": "Nguyễn Thi Thu Hà"},
-    {"className": "3A3", "grade": 3, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 29, "male": 16, "ethnic": 11, "ethnicFemale": 4, "semiBoarding": 25, "disabled": 1, "gvcnName": "Bạch Thị Kim Oanh"},
-    {"className": "3A4", "grade": 3, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 28, "male": 15, "ethnic": 8, "ethnicFemale": 2, "semiBoarding": 26, "disabled": 0, "gvcnName": "Dương Ngọc Mai"},
-    {"className": "3A5", "grade": 3, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 31, "male": 17, "ethnic": 8, "ethnicFemale": 5, "semiBoarding": 27, "disabled": 0, "gvcnName": "Đặng Thị Xiêm"},
-    {"className": "3A6", "grade": 3, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 32, "male": 19, "ethnic": 8, "ethnicFemale": 3, "semiBoarding": 28, "disabled": 1, "gvcnName": "Nguyễn Ngọc Bích"},
-    {"className": "3A7", "grade": 3, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 30, "male": 16, "ethnic": 6, "ethnicFemale": 4, "semiBoarding": 29, "disabled": 0, "gvcnName": "Hà Thanh Huyền"},
-    {"className": "3A8", "grade": 3, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 30, "male": 15, "ethnic": 9, "ethnicFemale": 6, "semiBoarding": 26, "disabled": 0, "gvcnName": "Trần Thị Hồng Anh"},
-    {"className": "4A1", "grade": 4, "level": "Tiểu học", "campus": "Trường chính", "total": 35, "male": 16, "ethnic": 4, "ethnicFemale": 1, "semiBoarding": 34, "disabled": 0, "gvcnName": "Nguyễn Đàm Lâm"},
-    {"className": "4A2", "grade": 4, "level": "Tiểu học", "campus": "Trường chính", "total": 36, "male": 15, "ethnic": 7, "ethnicFemale": 1, "semiBoarding": 36, "disabled": 0, "gvcnName": "Lê Thị Nhàn"},
-    {"className": "4A3", "grade": 4, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 33, "male": 19, "ethnic": 9, "ethnicFemale": 4, "semiBoarding": 32, "disabled": 0, "gvcnName": "Nguyễn Quỳnh Anh"},
-    {"className": "4A4", "grade": 4, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 32, "male": 17, "ethnic": 10, "ethnicFemale": 4, "semiBoarding": 32, "disabled": 0, "gvcnName": "Trần Thu Trang"},
-    {"className": "4A5", "grade": 4, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 34, "male": 17, "ethnic": 6, "ethnicFemale": 2, "semiBoarding": 30, "disabled": 1, "gvcnName": "Lưu Thị Huệ"},
-    {"className": "4A6", "grade": 4, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 33, "male": 20, "ethnic": 9, "ethnicFemale": 5, "semiBoarding": 29, "disabled": 0, "gvcnName": "Dương Thị Lan"},
-    {"className": "4A7", "grade": 4, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 32, "male": 16, "ethnic": 13, "ethnicFemale": 7, "semiBoarding": 30, "disabled": 0, "gvcnName": "Trương Thị Hồng Nhung"},
-    {"className": "5A1", "grade": 5, "level": "Tiểu học", "campus": "Trường chính", "total": 35, "male": 12, "ethnic": 3, "ethnicFemale": 1, "semiBoarding": 32, "disabled": 0, "gvcnName": "Nguyễn Thị Thanh Xuân"},
-    {"className": "5A2", "grade": 5, "level": "Tiểu học", "campus": "Trường chính", "total": 35, "male": 14, "ethnic": 5, "ethnicFemale": 4, "semiBoarding": 29, "disabled": 0, "gvcnName": "Nguyễn Thị Hà Giang"},
-    {"className": "5A3", "grade": 5, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 34, "male": 19, "ethnic": 11, "ethnicFemale": 6, "semiBoarding": 30, "disabled": 0, "gvcnName": "Nguyễn Thị Huyền"},
-    {"className": "5A4", "grade": 5, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 36, "male": 14, "ethnic": 7, "ethnicFemale": 6, "semiBoarding": 32, "disabled": 0, "gvcnName": "Vũ Thị Thi"},
-    {"className": "5A5", "grade": 5, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 34, "male": 18, "ethnic": 5, "ethnicFemale": 3, "semiBoarding": 33, "disabled": 0, "gvcnName": "Ân Tiến Dũng"},
-    {"className": "5A6", "grade": 5, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 33, "male": 16, "ethnic": 9, "ethnicFemale": 4, "semiBoarding": 31, "disabled": 0, "gvcnName": "Hứa Kim Chi"},
-    {"className": "5A7", "grade": 5, "level": "Tiểu học", "campus": "Phân hiệu 2", "total": 32, "male": 12, "ethnic": 10, "ethnicFemale": 8, "semiBoarding": 26, "disabled": 0, "gvcnName": "Ngô Minh Thuỳ"},
-    {"className": "6A1", "grade": 6, "level": "THCS", "campus": "Trường chính", "total": 36, "male": 19, "ethnic": 10, "ethnicFemale": 5, "semiBoarding": 30, "disabled": 0, "gvcnName": "Lê Thị Hồng"},
-    {"className": "6A2", "grade": 6, "level": "THCS", "campus": "Trường chính", "total": 36, "male": 18, "ethnic": 9, "ethnicFemale": 7, "semiBoarding": 31, "disabled": 0, "gvcnName": "Nguyễn Hải Yến"},
-    {"className": "6A3", "grade": 6, "level": "THCS", "campus": "Phân hiệu 1", "total": 37, "male": 21, "ethnic": 8, "ethnicFemale": 4, "semiBoarding": 7, "disabled": 1, "gvcnName": "Trần Thị Thanh Hải"},
-    {"className": "6A4", "grade": 6, "level": "THCS", "campus": "Phân hiệu 1", "total": 38, "male": 21, "ethnic": 9, "ethnicFemale": 3, "semiBoarding": 4, "disabled": 0, "gvcnName": "Nguyễn Thị Thuỳ Linh"},
-    {"className": "6A5", "grade": 6, "level": "THCS", "campus": "Phân hiệu 1", "total": 38, "male": 20, "ethnic": 9, "ethnicFemale": 5, "semiBoarding": 7, "disabled": 0, "gvcnName": "Trần Thị Thu Hoài"},
-    {"className": "6A6", "grade": 6, "level": "THCS", "campus": "Phân hiệu 1", "total": 37, "male": 21, "ethnic": 7, "ethnicFemale": 3, "semiBoarding": 0, "disabled": 0, "gvcnName": "Nguyễn Thị Khánh Hiền"},
-    {"className": "6A7", "grade": 6, "level": "THCS", "campus": "Phân hiệu 1", "total": 39, "male": 22, "ethnic": 8, "ethnicFemale": 5, "semiBoarding": 3, "disabled": 0, "gvcnName": "Dương Thị Hương"},
-    {"className": "7A1", "grade": 7, "level": "THCS", "campus": "Trường chính", "total": 36, "male": 19, "ethnic": 6, "ethnicFemale": 4, "semiBoarding": 27, "disabled": 0, "gvcnName": "Đào Thị Vân Anh"},
-    {"className": "7A2", "grade": 7, "level": "THCS", "campus": "Trường chính", "total": 36, "male": 18, "ethnic": 6, "ethnicFemale": 3, "semiBoarding": 32, "disabled": 0, "gvcnName": "Vương Thị Thủy"},
-    {"className": "7A3", "grade": 7, "level": "THCS", "campus": "Phân hiệu 1", "total": 41, "male": 19, "ethnic": 10, "ethnicFemale": 5, "semiBoarding": 0, "disabled": 1, "gvcnName": "Ninh Thị Bích Lụa"},
-    {"className": "7A4", "grade": 7, "level": "THCS", "campus": "Phân hiệu 1", "total": 40, "male": 22, "ethnic": 6, "ethnicFemale": 4, "semiBoarding": 1, "disabled": 1, "gvcnName": "Thân Thị Hường"},
-    {"className": "7A5", "grade": 7, "level": "THCS", "campus": "Phân hiệu 1", "total": 41, "male": 23, "ethnic": 10, "ethnicFemale": 4, "semiBoarding": 1, "disabled": 1, "gvcnName": "Trần Thị Thanh Xuyên"},
-    {"className": "7A6", "grade": 7, "level": "THCS", "campus": "Phân hiệu 1", "total": 41, "male": 21, "ethnic": 7, "ethnicFemale": 5, "semiBoarding": 0, "disabled": 1, "gvcnName": "Đỗ Thị Thu Hiền"},
-    {"className": "8A1", "grade": 8, "level": "THCS", "campus": "Trường chính", "total": 36, "male": 18, "ethnic": 6, "ethnicFemale": 2, "semiBoarding": 30, "disabled": 0, "gvcnName": "Nguyễn Thị Hoàng Nguyên"},
-    {"className": "8A2", "grade": 8, "level": "THCS", "campus": "Trường chính", "total": 36, "male": 17, "ethnic": 11, "ethnicFemale": 5, "semiBoarding": 18, "disabled": 0, "gvcnName": "Ngô Thị Thu Thuỷ"},
-    {"className": "8A3", "grade": 8, "level": "THCS", "campus": "Phân hiệu 1", "total": 39, "male": 19, "ethnic": 6, "ethnicFemale": 3, "semiBoarding": 0, "disabled": 0, "gvcnName": "Lê Khắc Phúc"},
-    {"className": "8A4", "grade": 8, "level": "THCS", "campus": "Phân hiệu 1", "total": 40, "male": 23, "ethnic": 6, "ethnicFemale": 1, "semiBoarding": 0, "disabled": 0, "gvcnName": "Trần Thị Anh"},
-    {"className": "8A5", "grade": 8, "level": "THCS", "campus": "Phân hiệu 1", "total": 38, "male": 22, "ethnic": 7, "ethnicFemale": 1, "semiBoarding": 0, "disabled": 0, "gvcnName": "Phan Thị Hà"},
-    {"className": "8A6", "grade": 8, "level": "THCS", "campus": "Phân hiệu 1", "total": 40, "male": 18, "ethnic": 15, "ethnicFemale": 8, "semiBoarding": 0, "disabled": 0, "gvcnName": "Đào Thị Phương Nhung"},
-    {"className": "9A1", "grade": 9, "level": "THCS", "campus": "Trường chính", "total": 35, "male": 22, "ethnic": 5, "ethnicFemale": 3, "semiBoarding": 15, "disabled": 0, "gvcnName": "Bùi Ngọc Viễn"},
-    {"className": "9A2", "grade": 9, "level": "THCS", "campus": "Trường chính", "total": 36, "male": 18, "ethnic": 9, "ethnicFemale": 4, "semiBoarding": 0, "disabled": 1, "gvcnName": "Đinh Thị Thanh Nam"},
-    {"className": "9A3", "grade": 9, "level": "THCS", "campus": "Trường chính", "total": 35, "male": 20, "ethnic": 5, "ethnicFemale": 1, "semiBoarding": 6, "disabled": 0, "gvcnName": "Nguyễn Thị Hiền"},
-    {"className": "9A4", "grade": 9, "level": "THCS", "campus": "Phân hiệu 1", "total": 45, "male": 26, "ethnic": 7, "ethnicFemale": 5, "semiBoarding": 0, "disabled": 0, "gvcnName": "Dương Ngọc Lan"},
-    {"className": "9A5", "grade": 9, "level": "THCS", "campus": "Phân hiệu 1", "total": 44, "male": 23, "ethnic": 12, "ethnicFemale": 4, "semiBoarding": 3, "disabled": 1, "gvcnName": "Hà Thị Phương Loan"},
-    {"className": "9A6", "grade": 9, "level": "THCS", "campus": "Phân hiệu 1", "total": 43, "male": 25, "ethnic": 8, "ethnicFemale": 3, "semiBoarding": 0, "disabled": 2, "gvcnName": "Nguyễn Thị Kiều"},
-    {"className": "9A7", "grade": 9, "level": "THCS", "campus": "Phân hiệu 1", "total": 42, "male": 26, "ethnic": 9, "ethnicFemale": 5, "semiBoarding": 0, "disabled": 0, "gvcnName": "Dương Thị Uyên"}
+    {
+      "className": "1A1",
+      "grade": 1,
+      "level": "Tiểu học",
+      "campus": "Trường chính",
+      "total": 35,
+      "male": 19,
+      "ethnic": 6,
+      "ethnicFemale": 2,
+      "semiBoarding": 35,
+      "disabled": 0,
+      "gvcnName": "Hoàng Thị Thu Hằng"
+    },
+    {
+      "className": "1A2",
+      "grade": 1,
+      "level": "Tiểu học",
+      "campus": "Trường chính",
+      "total": 35,
+      "male": 18,
+      "ethnic": 6,
+      "ethnicFemale": 3,
+      "semiBoarding": 33,
+      "disabled": 0,
+      "gvcnName": "Nguyễn Thùy Linh"
+    },
+    {
+      "className": "1A3",
+      "grade": 1,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 26,
+      "male": 13,
+      "ethnic": 6,
+      "ethnicFemale": 4,
+      "semiBoarding": 26,
+      "disabled": 0,
+      "gvcnName": "Đặng Thị Nguyệt"
+    },
+    {
+      "className": "1A4",
+      "grade": 1,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 26,
+      "male": 14,
+      "ethnic": 6,
+      "ethnicFemale": 3,
+      "semiBoarding": 25,
+      "disabled": 0,
+      "gvcnName": "Bùi Thị Hảo"
+    },
+    {
+      "className": "1A5",
+      "grade": 1,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 26,
+      "male": 13,
+      "ethnic": 3,
+      "ethnicFemale": 1,
+      "semiBoarding": 26,
+      "disabled": 1,
+      "gvcnName": "Hứa Thu Hiền"
+    },
+    {
+      "className": "1A6",
+      "grade": 1,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 27,
+      "male": 14,
+      "ethnic": 9,
+      "ethnicFemale": 4,
+      "semiBoarding": 27,
+      "disabled": 1,
+      "gvcnName": "Trần Lệ Thu"
+    },
+    {
+      "className": "1A7",
+      "grade": 1,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 27,
+      "male": 13,
+      "ethnic": 5,
+      "ethnicFemale": 3,
+      "semiBoarding": 26,
+      "disabled": 0,
+      "gvcnName": "Lý Thị Trang"
+    },
+    {
+      "className": "1A8",
+      "grade": 1,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 26,
+      "male": 12,
+      "ethnic": 6,
+      "ethnicFemale": 5,
+      "semiBoarding": 26,
+      "disabled": 1,
+      "gvcnName": "Nguyễn Thị Thu Hằng"
+    },
+    {
+      "className": "2A1",
+      "grade": 2,
+      "level": "Tiểu học",
+      "campus": "Trường chính",
+      "total": 35,
+      "male": 14,
+      "ethnic": 7,
+      "ethnicFemale": 3,
+      "semiBoarding": 35,
+      "disabled": 0,
+      "gvcnName": "Dương Thu Hường"
+    },
+    {
+      "className": "2A2",
+      "grade": 2,
+      "level": "Tiểu học",
+      "campus": "Trường chính",
+      "total": 35,
+      "male": 13,
+      "ethnic": 8,
+      "ethnicFemale": 6,
+      "semiBoarding": 34,
+      "disabled": 0,
+      "gvcnName": "Vi Thị Nga"
+    },
+    {
+      "className": "2A3",
+      "grade": 2,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 28,
+      "male": 14,
+      "ethnic": 7,
+      "ethnicFemale": 5,
+      "semiBoarding": 27,
+      "disabled": 0,
+      "gvcnName": "Luân Thị Hoài Thương"
+    },
+    {
+      "className": "2A4",
+      "grade": 2,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 30,
+      "male": 15,
+      "ethnic": 12,
+      "ethnicFemale": 7,
+      "semiBoarding": 29,
+      "disabled": 0,
+      "gvcnName": "Nguyễn Thị Quỳnh"
+    },
+    {
+      "className": "2A5",
+      "grade": 2,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 29,
+      "male": 16,
+      "ethnic": 8,
+      "ethnicFemale": 4,
+      "semiBoarding": 29,
+      "disabled": 0,
+      "gvcnName": "Nguyễn Thị Huyền Trang"
+    },
+    {
+      "className": "2A6",
+      "grade": 2,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 29,
+      "male": 15,
+      "ethnic": 11,
+      "ethnicFemale": 7,
+      "semiBoarding": 28,
+      "disabled": 1,
+      "gvcnName": "Nguyễn Thị Chiên"
+    },
+    {
+      "className": "2A7",
+      "grade": 2,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 28,
+      "male": 14,
+      "ethnic": 12,
+      "ethnicFemale": 4,
+      "semiBoarding": 26,
+      "disabled": 0,
+      "gvcnName": "Tô Thị Đông"
+    },
+    {
+      "className": "2A8",
+      "grade": 2,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 28,
+      "male": 13,
+      "ethnic": 8,
+      "ethnicFemale": 4,
+      "semiBoarding": 25,
+      "disabled": 0,
+      "gvcnName": "Lý Thu Thảo"
+    },
+    {
+      "className": "3A1",
+      "grade": 3,
+      "level": "Tiểu học",
+      "campus": "Trường chính",
+      "total": 35,
+      "male": 13,
+      "ethnic": 6,
+      "ethnicFemale": 2,
+      "semiBoarding": 33,
+      "disabled": 0,
+      "gvcnName": "Nguyễn Thị Minh Huệ"
+    },
+    {
+      "className": "3A2",
+      "grade": 3,
+      "level": "Tiểu học",
+      "campus": "Trường chính",
+      "total": 35,
+      "male": 16,
+      "ethnic": 8,
+      "ethnicFemale": 6,
+      "semiBoarding": 35,
+      "disabled": 0,
+      "gvcnName": "Nguyễn Thi Thu Hà"
+    },
+    {
+      "className": "3A3",
+      "grade": 3,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 29,
+      "male": 16,
+      "ethnic": 11,
+      "ethnicFemale": 4,
+      "semiBoarding": 25,
+      "disabled": 1,
+      "gvcnName": "Bạch Thị Kim Oanh"
+    },
+    {
+      "className": "3A4",
+      "grade": 3,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 28,
+      "male": 15,
+      "ethnic": 8,
+      "ethnicFemale": 2,
+      "semiBoarding": 26,
+      "disabled": 0,
+      "gvcnName": "Dương Ngọc Mai"
+    },
+    {
+      "className": "3A5",
+      "grade": 3,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 31,
+      "male": 17,
+      "ethnic": 8,
+      "ethnicFemale": 5,
+      "semiBoarding": 27,
+      "disabled": 0,
+      "gvcnName": "Đặng Thị Xiêm"
+    },
+    {
+      "className": "3A6",
+      "grade": 3,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 32,
+      "male": 19,
+      "ethnic": 8,
+      "ethnicFemale": 3,
+      "semiBoarding": 28,
+      "disabled": 1,
+      "gvcnName": "Nguyễn Ngọc Bích"
+    },
+    {
+      "className": "3A7",
+      "grade": 3,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 30,
+      "male": 16,
+      "ethnic": 6,
+      "ethnicFemale": 4,
+      "semiBoarding": 29,
+      "disabled": 0,
+      "gvcnName": "Hà Thanh Huyền"
+    },
+    {
+      "className": "3A8",
+      "grade": 3,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 30,
+      "male": 15,
+      "ethnic": 9,
+      "ethnicFemale": 6,
+      "semiBoarding": 26,
+      "disabled": 0,
+      "gvcnName": "Trần Thị Hồng Anh"
+    },
+    {
+      "className": "4A1",
+      "grade": 4,
+      "level": "Tiểu học",
+      "campus": "Trường chính",
+      "total": 35,
+      "male": 16,
+      "ethnic": 4,
+      "ethnicFemale": 1,
+      "semiBoarding": 34,
+      "disabled": 0,
+      "gvcnName": "Nguyễn Đàm Lâm"
+    },
+    {
+      "className": "4A2",
+      "grade": 4,
+      "level": "Tiểu học",
+      "campus": "Trường chính",
+      "total": 36,
+      "male": 15,
+      "ethnic": 7,
+      "ethnicFemale": 1,
+      "semiBoarding": 36,
+      "disabled": 0,
+      "gvcnName": "Lê Thị Nhàn"
+    },
+    {
+      "className": "4A3",
+      "grade": 4,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 33,
+      "male": 19,
+      "ethnic": 9,
+      "ethnicFemale": 4,
+      "semiBoarding": 32,
+      "disabled": 0,
+      "gvcnName": "Nguyễn Quỳnh Anh"
+    },
+    {
+      "className": "4A4",
+      "grade": 4,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 32,
+      "male": 17,
+      "ethnic": 10,
+      "ethnicFemale": 4,
+      "semiBoarding": 32,
+      "disabled": 0,
+      "gvcnName": "Trần Thu Trang"
+    },
+    {
+      "className": "4A5",
+      "grade": 4,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 34,
+      "male": 17,
+      "ethnic": 6,
+      "ethnicFemale": 2,
+      "semiBoarding": 30,
+      "disabled": 1,
+      "gvcnName": "Lưu Thị Huệ"
+    },
+    {
+      "className": "4A6",
+      "grade": 4,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 33,
+      "male": 20,
+      "ethnic": 9,
+      "ethnicFemale": 5,
+      "semiBoarding": 29,
+      "disabled": 0,
+      "gvcnName": "Dương Thị Lan"
+    },
+    {
+      "className": "4A7",
+      "grade": 4,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 32,
+      "male": 16,
+      "ethnic": 13,
+      "ethnicFemale": 7,
+      "semiBoarding": 30,
+      "disabled": 0,
+      "gvcnName": "Trương Thị Hồng Nhung"
+    },
+    {
+      "className": "5A1",
+      "grade": 5,
+      "level": "Tiểu học",
+      "campus": "Trường chính",
+      "total": 35,
+      "male": 12,
+      "ethnic": 3,
+      "ethnicFemale": 1,
+      "semiBoarding": 32,
+      "disabled": 0,
+      "gvcnName": "Nguyễn Thị Thanh Xuân"
+    },
+    {
+      "className": "5A2",
+      "grade": 5,
+      "level": "Tiểu học",
+      "campus": "Trường chính",
+      "total": 35,
+      "male": 14,
+      "ethnic": 5,
+      "ethnicFemale": 4,
+      "semiBoarding": 29,
+      "disabled": 0,
+      "gvcnName": "Nguyễn Thị Hà Giang"
+    },
+    {
+      "className": "5A3",
+      "grade": 5,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 34,
+      "male": 19,
+      "ethnic": 11,
+      "ethnicFemale": 6,
+      "semiBoarding": 30,
+      "disabled": 0,
+      "gvcnName": "Nguyễn Thị Huyền"
+    },
+    {
+      "className": "5A4",
+      "grade": 5,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 36,
+      "male": 14,
+      "ethnic": 7,
+      "ethnicFemale": 6,
+      "semiBoarding": 32,
+      "disabled": 0,
+      "gvcnName": "Vũ Thị Thi"
+    },
+    {
+      "className": "5A5",
+      "grade": 5,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 34,
+      "male": 18,
+      "ethnic": 5,
+      "ethnicFemale": 3,
+      "semiBoarding": 33,
+      "disabled": 0,
+      "gvcnName": "Ân Tiến Dũng"
+    },
+    {
+      "className": "5A6",
+      "grade": 5,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 33,
+      "male": 16,
+      "ethnic": 9,
+      "ethnicFemale": 4,
+      "semiBoarding": 31,
+      "disabled": 0,
+      "gvcnName": "Hứa Kim Chi"
+    },
+    {
+      "className": "5A7",
+      "grade": 5,
+      "level": "Tiểu học",
+      "campus": "Phân hiệu 2",
+      "total": 32,
+      "male": 12,
+      "ethnic": 10,
+      "ethnicFemale": 8,
+      "semiBoarding": 26,
+      "disabled": 0,
+      "gvcnName": "Ngô Minh Thuỳ"
+    },
+    {
+      "className": "6A1",
+      "grade": 6,
+      "level": "THCS",
+      "campus": "Trường chính",
+      "total": 36,
+      "male": 19,
+      "ethnic": 10,
+      "ethnicFemale": 5,
+      "semiBoarding": 30,
+      "disabled": 0,
+      "gvcnName": "Lê Thị Hồng"
+    },
+    {
+      "className": "6A2",
+      "grade": 6,
+      "level": "THCS",
+      "campus": "Trường chính",
+      "total": 36,
+      "male": 18,
+      "ethnic": 9,
+      "ethnicFemale": 7,
+      "semiBoarding": 31,
+      "disabled": 0,
+      "gvcnName": "Nguyễn Hải Yến"
+    },
+    {
+      "className": "6A3",
+      "grade": 6,
+      "level": "THCS",
+      "campus": "Phân hiệu 1",
+      "total": 37,
+      "male": 21,
+      "ethnic": 8,
+      "ethnicFemale": 4,
+      "semiBoarding": 7,
+      "disabled": 1,
+      "gvcnName": "Trần Thị Thanh Hải"
+    },
+    {
+      "className": "6A4",
+      "grade": 6,
+      "level": "THCS",
+      "campus": "Phân hiệu 1",
+      "total": 38,
+      "male": 21,
+      "ethnic": 9,
+      "ethnicFemale": 3,
+      "semiBoarding": 4,
+      "disabled": 0,
+      "gvcnName": "Nguyễn Thị Thuỳ Linh"
+    },
+    {
+      "className": "6A5",
+      "grade": 6,
+      "level": "THCS",
+      "campus": "Phân hiệu 1",
+      "total": 38,
+      "male": 20,
+      "ethnic": 9,
+      "ethnicFemale": 5,
+      "semiBoarding": 7,
+      "disabled": 0,
+      "gvcnName": "Trần Thị Thu Hoài"
+    },
+    {
+      "className": "6A6",
+      "grade": 6,
+      "level": "THCS",
+      "campus": "Phân hiệu 1",
+      "total": 37,
+      "male": 21,
+      "ethnic": 7,
+      "ethnicFemale": 3,
+      "semiBoarding": 0,
+      "disabled": 0,
+      "gvcnName": "Nguyễn Thị Khánh Hiền"
+    },
+    {
+      "className": "6A7",
+      "grade": 6,
+      "level": "THCS",
+      "campus": "Phân hiệu 1",
+      "total": 39,
+      "male": 22,
+      "ethnic": 8,
+      "ethnicFemale": 5,
+      "semiBoarding": 3,
+      "disabled": 0,
+      "gvcnName": "Dương Thị Hương"
+    },
+    {
+      "className": "7A1",
+      "grade": 7,
+      "level": "THCS",
+      "campus": "Trường chính",
+      "total": 36,
+      "male": 19,
+      "ethnic": 6,
+      "ethnicFemale": 4,
+      "semiBoarding": 27,
+      "disabled": 0,
+      "gvcnName": "Đào Thị Vân Anh"
+    },
+    {
+      "className": "7A2",
+      "grade": 7,
+      "level": "THCS",
+      "campus": "Trường chính",
+      "total": 36,
+      "male": 18,
+      "ethnic": 6,
+      "ethnicFemale": 3,
+      "semiBoarding": 32,
+      "disabled": 0,
+      "gvcnName": "Vương Thị Thủy"
+    },
+    {
+      "className": "7A3",
+      "grade": 7,
+      "level": "THCS",
+      "campus": "Phân hiệu 1",
+      "total": 41,
+      "male": 19,
+      "ethnic": 10,
+      "ethnicFemale": 5,
+      "semiBoarding": 0,
+      "disabled": 1,
+      "gvcnName": "Ninh Thị Bích Lụa"
+    },
+    {
+      "className": "7A4",
+      "grade": 7,
+      "level": "THCS",
+      "campus": "Phân hiệu 1",
+      "total": 40,
+      "male": 22,
+      "ethnic": 6,
+      "ethnicFemale": 4,
+      "semiBoarding": 1,
+      "disabled": 1,
+      "gvcnName": "Thân Thị Hường"
+    },
+    {
+      "className": "7A5",
+      "grade": 7,
+      "level": "THCS",
+      "campus": "Phân hiệu 1",
+      "total": 41,
+      "male": 23,
+      "ethnic": 10,
+      "ethnicFemale": 4,
+      "semiBoarding": 1,
+      "disabled": 1,
+      "gvcnName": "Trần Thị Thanh Xuyên"
+    },
+    {
+      "className": "7A6",
+      "grade": 7,
+      "level": "THCS",
+      "campus": "Phân hiệu 1",
+      "total": 41,
+      "male": 21,
+      "ethnic": 7,
+      "ethnicFemale": 5,
+      "semiBoarding": 0,
+      "disabled": 1,
+      "gvcnName": "Đỗ Thị Thu Hiền"
+    },
+    {
+      "className": "8A1",
+      "grade": 8,
+      "level": "THCS",
+      "campus": "Trường chính",
+      "total": 36,
+      "male": 18,
+      "ethnic": 6,
+      "ethnicFemale": 2,
+      "semiBoarding": 30,
+      "disabled": 0,
+      "gvcnName": "Nguyễn Thị Hoàng Nguyên"
+    },
+    {
+      "className": "8A2",
+      "grade": 8,
+      "level": "THCS",
+      "campus": "Trường chính",
+      "total": 36,
+      "male": 17,
+      "ethnic": 11,
+      "ethnicFemale": 5,
+      "semiBoarding": 18,
+      "disabled": 0,
+      "gvcnName": "Ngô Thị Thu Thuỷ"
+    },
+    {
+      "className": "8A3",
+      "grade": 8,
+      "level": "THCS",
+      "campus": "Phân hiệu 1",
+      "total": 39,
+      "male": 19,
+      "ethnic": 6,
+      "ethnicFemale": 3,
+      "semiBoarding": 0,
+      "disabled": 0,
+      "gvcnName": "Lê Khắc Phúc"
+    },
+    {
+      "className": "8A4",
+      "grade": 8,
+      "level": "THCS",
+      "campus": "Phân hiệu 1",
+      "total": 40,
+      "male": 23,
+      "ethnic": 6,
+      "ethnicFemale": 1,
+      "semiBoarding": 0,
+      "disabled": 0,
+      "gvcnName": "Trần Thị Anh"
+    },
+    {
+      "className": "8A5",
+      "grade": 8,
+      "level": "THCS",
+      "campus": "Phân hiệu 1",
+      "total": 38,
+      "male": 22,
+      "ethnic": 7,
+      "ethnicFemale": 1,
+      "semiBoarding": 0,
+      "disabled": 0,
+      "gvcnName": "Phan Thị Hà"
+    },
+    {
+      "className": "8A6",
+      "grade": 8,
+      "level": "THCS",
+      "campus": "Phân hiệu 1",
+      "total": 40,
+      "male": 18,
+      "ethnic": 15,
+      "ethnicFemale": 8,
+      "semiBoarding": 0,
+      "disabled": 0,
+      "gvcnName": "Đào Thị Phương Nhung"
+    },
+    {
+      "className": "9A1",
+      "grade": 9,
+      "level": "THCS",
+      "campus": "Trường chính",
+      "total": 35,
+      "male": 22,
+      "ethnic": 5,
+      "ethnicFemale": 3,
+      "semiBoarding": 15,
+      "disabled": 0,
+      "gvcnName": "Bùi Ngọc Viễn"
+    },
+    {
+      "className": "9A2",
+      "grade": 9,
+      "level": "THCS",
+      "campus": "Trường chính",
+      "total": 36,
+      "male": 18,
+      "ethnic": 9,
+      "ethnicFemale": 4,
+      "semiBoarding": 0,
+      "disabled": 1,
+      "gvcnName": "Đinh Thị Thanh Nam"
+    },
+    {
+      "className": "9A3",
+      "grade": 9,
+      "level": "THCS",
+      "campus": "Trường chính",
+      "total": 35,
+      "male": 20,
+      "ethnic": 5,
+      "ethnicFemale": 1,
+      "semiBoarding": 6,
+      "disabled": 0,
+      "gvcnName": "Nguyễn Thị Hiền"
+    },
+    {
+      "className": "9A4",
+      "grade": 9,
+      "level": "THCS",
+      "campus": "Phân hiệu 1",
+      "total": 45,
+      "male": 26,
+      "ethnic": 7,
+      "ethnicFemale": 5,
+      "semiBoarding": 0,
+      "disabled": 0,
+      "gvcnName": "Dương Ngọc Lan"
+    },
+    {
+      "className": "9A5",
+      "grade": 9,
+      "level": "THCS",
+      "campus": "Phân hiệu 1",
+      "total": 44,
+      "male": 23,
+      "ethnic": 12,
+      "ethnicFemale": 4,
+      "semiBoarding": 3,
+      "disabled": 1,
+      "gvcnName": "Hà Thị Phương Loan"
+    },
+    {
+      "className": "9A6",
+      "grade": 9,
+      "level": "THCS",
+      "campus": "Phân hiệu 1",
+      "total": 43,
+      "male": 25,
+      "ethnic": 8,
+      "ethnicFemale": 3,
+      "semiBoarding": 0,
+      "disabled": 2,
+      "gvcnName": "Nguyễn Thị Kiều"
+    },
+    {
+      "className": "9A7",
+      "grade": 9,
+      "level": "THCS",
+      "campus": "Phân hiệu 1",
+      "total": 42,
+      "male": 26,
+      "ethnic": 9,
+      "ethnicFemale": 5,
+      "semiBoarding": 0,
+      "disabled": 0,
+      "gvcnName": "Dương Thị Uyên"
+    }
+  ],
+  "specialStudents": [
+    {
+      "studentId": "2302353289",
+      "fullName": "Đào Phúc Long",
+      "className": "9A2",
+      "dob": "01/06/2012",
+      "pob": "Bệnh viện Đa khoa Trung ương Thái Nguyên Phường Phan Đình Phùng Tỉnh Thái Nguyên",
+      "phone": "0912839111",
+      "gender": "Nam",
+      "ethnic": "Kinh",
+      "policy": "Không",
+      "disabilityType": "Khuyết tật khác",
+      "father": "Đào Đức Vương",
+      "mother": "Nguyễn Thị Hồng",
+      "address": "Tổ 3, Phường Quyết Thắng"
+    },
+    {
+      "studentId": "2609848247",
+      "fullName": "Dương Trung Kiên",
+      "className": "6A3",
+      "dob": "19/06/2015",
+      "pob": "Bệnh viện A Thái Nguyên Phường Quyết Thắng Tỉnh Thái Nguyên",
+      "phone": "0383786029",
+      "gender": "Nam",
+      "ethnic": "Kinh",
+      "policy": "Không",
+      "disabilityType": "Khuyết tật nghe",
+      "father": "DƯƠNG VĂN HƯNG",
+      "mother": "TRẦN THỊ HUYỀN",
+      "address": "Tổ 8, Phường Gia Sàng"
+    },
+    {
+      "studentId": "2504900967",
+      "fullName": "Phạm Huy Vũ",
+      "className": "7A3",
+      "dob": "25/05/2014",
+      "pob": "Bệnh viện Trung ương Thái Nguyên Phường Phan Đình Phùng Tỉnh Thái Nguyên",
+      "phone": "0332545989",
+      "gender": "Nam",
+      "ethnic": "Kinh",
+      "policy": "Không",
+      "disabilityType": "Khuyết tật vận động",
+      "father": "Phạm Minh Khôi",
+      "mother": "Vũ Thị Huyền Trang",
+      "address": "Tổ 2, Phường Gia Sàng"
+    },
+    {
+      "studentId": "2504901787",
+      "fullName": "Nguyễn Trần Quốc Tuấn",
+      "className": "7A4",
+      "dob": "21/11/2012",
+      "pob": "Bệnh viện TW Thái Nguyên Phường Phan Đình Phùng Tỉnh Thái Nguyên",
+      "phone": "0912032506",
+      "gender": "Nam",
+      "ethnic": "Kinh",
+      "policy": "Không",
+      "disabilityType": "Khuyết tật trí tuệ",
+      "father": "Nguyễn Thành Công",
+      "mother": "Nguyễn Thị Ly",
+      "address": "Tổ 6, Phường Gia Sàng"
+    },
+    {
+      "studentId": "2504902627",
+      "fullName": "Phạm Hải Nguyên",
+      "className": "7A5",
+      "dob": "09/08/2014",
+      "pob": "Bệnh viện A Thái Nguyên Phường Quyết Thắng Tỉnh Thái Nguyên",
+      "phone": "0977893477",
+      "gender": "Nam",
+      "ethnic": "Kinh",
+      "policy": "Không",
+      "disabilityType": "Khuyết tật trí tuệ",
+      "father": "Phạm Văn Cường",
+      "mother": "Vũ Thị Bích Thủy",
+      "address": "Tổ 11, Phường Gia Sàng"
+    },
+    {
+      "studentId": "2504903347",
+      "fullName": "Nguyễn Xuân Dũng",
+      "className": "7A6",
+      "dob": "19/05/2013",
+      "pob": "Bệnh viện đa khoa trung tâm Thái Nguyên Phường Phan Đình Phùng Tỉnh Thái Nguyên",
+      "phone": "0357381238",
+      "gender": "Nam",
+      "ethnic": "Kinh",
+      "policy": "Bị tàn tật, khuyết tật",
+      "disabilityType": "Khuyết tật trí tuệ",
+      "father": "Nguyễn Xuân Hợp",
+      "mother": "Trần Thị Toan",
+      "address": "Tổ 4, Phường Gia Sàng"
+    },
+    {
+      "studentId": "2302296585",
+      "fullName": "Hoàng Kim Yến Nhi",
+      "className": "9A5",
+      "dob": "27/12/2012",
+      "pob": "Phường Phan Đình Phùng Tỉnh Thái Nguyên",
+      "phone": "0987687362",
+      "gender": "Nữ",
+      "ethnic": "Kinh",
+      "policy": "Mồ côi cả cha, mẹ",
+      "disabilityType": "Khuyết tật vận động",
+      "father": "Hoàng Xuân Trường",
+      "mother": "Nguyễn Thị Nga",
+      "address": "Tổ 1, Phường Gia Sàng"
+    },
+    {
+      "studentId": "2302296583",
+      "fullName": "Trương Hà Nhi",
+      "className": "9A6",
+      "dob": "23/03/2012",
+      "pob": "Bệnh viện Đa khoa Thái Nguyên Phường Phan Đình Phùng Tỉnh Thái Nguyên",
+      "phone": "0978091555",
+      "gender": "Nữ",
+      "ethnic": "Kinh",
+      "policy": "Không",
+      "disabilityType": "Khuyết tật vận động",
+      "father": "Trương Khánh Trung",
+      "mother": "Nguyễn Thị Oanh",
+      "address": "Tổ 19, Phường Tích Lương"
+    },
+    {
+      "studentId": "2302296605",
+      "fullName": "Nguyễn Đức Dương",
+      "className": "9A6",
+      "dob": "22/11/2011",
+      "pob": "Bệnh viện Gang Thép Thái Nguyên Phường Gia Sàng Tỉnh Thái Nguyên",
+      "phone": "0986810670",
+      "gender": "Nam",
+      "ethnic": "Kinh",
+      "policy": "Bị tàn tật, khuyết tật",
+      "disabilityType": "Khuyết tật vận động",
+      "father": "Nguyễn Bá Doanh",
+      "mother": "Đồng Thị Thảo",
+      "address": "Tổ Cam Giá 3, Phường Gia Sàng"
+    },
+    {
+      "studentId": "2613087027",
+      "fullName": "Trần Quế Chi",
+      "className": "1A5",
+      "dob": "06/09/2020",
+      "pob": "Bệnh viện Trung ương Thái Nguyên Phường Phan Đình Phùng Tỉnh Thái Nguyên",
+      "phone": "0966666710",
+      "gender": "Nữ",
+      "ethnic": "Kinh",
+      "policy": "Không",
+      "disabilityType": "Khuyết tật khác",
+      "father": "Trần Huy Hậu",
+      "mother": "Trần Thị Đài Trang",
+      "address": "Tổ 1, Phường Gia Sàng"
+    },
+    {
+      "studentId": "2613095167",
+      "fullName": "Nguyễn Tiến Đạt",
+      "className": "1A6",
+      "dob": "07/07/2020",
+      "pob": "Bệnh viện Trung ương Thái Nguyên Phường Quyết Thắng Tỉnh Thái Nguyên",
+      "phone": "0968937658",
+      "gender": "Nam",
+      "ethnic": "Kinh",
+      "policy": "Không",
+      "disabilityType": "Khuyết tật trí tuệ",
+      "father": "Nguyễn Văn Bảo",
+      "mother": "Đào Thị Huyền",
+      "address": "Tổ 32, Phường Phan Đình Phùng"
+    },
+    {
+      "studentId": "2613102787",
+      "fullName": "Nguyễn Hoài An",
+      "className": "1A8",
+      "dob": "21/01/2020",
+      "pob": "Bệnh viện Trung ương Thái Nguyên Phường Phan Đình Phùng Tỉnh Thái Nguyên",
+      "phone": "0981228347",
+      "gender": "Nữ",
+      "ethnic": "Kinh",
+      "policy": "Không",
+      "disabilityType": "Khuyết tật trí tuệ",
+      "father": "Nguyễn Công Khánh",
+      "mother": "Lê Thị Lệ Thu",
+      "address": "Tổ 3, Phường Gia Sàng"
+    },
+    {
+      "studentId": "2601617159",
+      "fullName": "Dương Khánh Chi",
+      "className": "2A6",
+      "dob": "09/03/2019",
+      "pob": "Bệnh viện A Thái Nguyên Phường Quyết Thắng, Tỉnh Thái Nguyên Phường Quyết Thắng Tỉnh Thái Nguyên",
+      "phone": "0983211930",
+      "gender": "Nữ",
+      "ethnic": "Kinh",
+      "policy": "Không",
+      "disabilityType": "Khuyết tật nghe",
+      "father": "Dương Mạnh Hùng",
+      "mother": "Lê Ngọc Quyên",
+      "address": "Tổ 5, Phường Gia Sàng"
+    },
+    {
+      "studentId": "2601619039",
+      "fullName": "Đỗ Xuân Kiên",
+      "className": "3A3",
+      "dob": "28/02/2017",
+      "pob": "Bệnh viện Đa khoa Thái Nguyên Phường Phan Đình Phùng, Tỉnh Thái Nguyên Phường Phan Đình Phùng Tỉnh Thái Nguyên",
+      "phone": "0929995154",
+      "gender": "Nam",
+      "ethnic": "Tày",
+      "policy": "Không",
+      "disabilityType": "Khuyết tật trí tuệ",
+      "father": "Đỗ Xuân Bằng",
+      "mother": "Mạc Thị Thủy",
+      "address": "Tổ 4, Phường Gia Sàng"
+    },
+    {
+      "studentId": "2601621039",
+      "fullName": "Vũ Trí Quang",
+      "className": "3A6",
+      "dob": "24/09/2017",
+      "pob": "Bệnh viện Trung ương Thái Nguyên Tỉnh Thái Nguyên Phường Phan Đình Phùng Tỉnh Thái Nguyên",
+      "phone": "0392994564",
+      "gender": "Nam",
+      "ethnic": "Tày",
+      "policy": "Không",
+      "disabilityType": "Khuyết tật trí tuệ",
+      "father": "Vũ Trí Nghĩa",
+      "mother": "Vũ Thị Huyền Trang",
+      "address": "Tổ 4, Phường Gia Sàng"
+    },
+    {
+      "studentId": "2601623959",
+      "fullName": "Lưu Bảo Nguyên",
+      "className": "4A5",
+      "dob": "11/08/2017",
+      "pob": "Bệnh viện Trung ương Thái Nguyên Phường Gia Sàng, Tỉnh Thái Nguyên Phường Gia Sàng Tỉnh Thái Nguyên",
+      "phone": "0368227566",
+      "gender": "Nữ",
+      "ethnic": "Kinh",
+      "policy": "Không",
+      "disabilityType": "Khuyết tật trí tuệ",
+      "father": "Lưu Quốc Luận",
+      "mother": "Nguyễn Thị Kiều Hương",
+      "address": "Tổ 9, phường Gia Sàng, tỉnh Thái Nguyên"
+    },
+    {
+      "studentId": "2601625379",
+      "fullName": "Ngô Quốc Trung",
+      "className": "4A7",
+      "dob": "02/01/2017",
+      "pob": "Bệnh viện Trung ương Thái Nguyên Tỉnh Thái Nguyên Phường Phan Đình Phùng Tỉnh Thái Nguyên",
+      "phone": "0974787276",
+      "gender": "Nam",
+      "ethnic": "Kinh",
+      "policy": "Cận nghèo",
+      "disabilityType": "",
+      "father": "Ngô Văn Thành",
+      "mother": "Vi Thị Lan",
+      "address": "Tổ 1, Phường Gia Sàng"
+    },
+    {
+      "studentId": "2609146847",
+      "fullName": "Nguyễn Minh Ngọc",
+      "className": "1A1",
+      "dob": "15/12/2020",
+      "pob": "Bệnh viện phụ sản Trung ương, thành phố Hà Nội Phường Cửa Nam Thành phố Hà Nội",
+      "phone": "",
+      "gender": "Nữ",
+      "ethnic": "Kinh",
+      "policy": "Con thương binh, bệnh binh",
+      "disabilityType": "",
+      "father": "Nguyễn Ngọc Hưng",
+      "mother": "Đỗ Thị Hậu",
+      "address": "Số nhà 1, Tổ dân phố 5, Phường Tích Lương"
+    },
+    {
+      "studentId": "2504903047",
+      "fullName": "Đoàn Gia Bảo",
+      "className": "7A6",
+      "dob": "21/11/2014",
+      "pob": "Bệnh viện đa khoa trung ương Thái Nguyên Phường Phan Đình Phùng Tỉnh Thái Nguyên",
+      "phone": "0985683937",
+      "gender": "Nam",
+      "ethnic": "Ngái",
+      "policy": "Hưởng chính sách học sinh Dân tộc bán trú (NĐ 66)",
+      "disabilityType": "",
+      "father": "Đoàn Minh Đức",
+      "mother": "Thẩm Thị Quyên",
+      "address": "Tổ 2, Phường Gia Sàng"
+    },
+    {
+      "studentId": "2302296547",
+      "fullName": "Đào Duy Quang",
+      "className": "9A7",
+      "dob": "03/11/2012",
+      "pob": "Bệnh viện Trung ương Thái Nguyên Phường Phan Đình Phùng Tỉnh Thái Nguyên",
+      "phone": "0965208912",
+      "gender": "Nam",
+      "ethnic": "Kinh",
+      "policy": "Hộ nghèo",
+      "disabilityType": "",
+      "father": "",
+      "mother": "Đào Thị Hưng",
+      "address": "Tổ Cam Giá 2, Phường Gia Sàng"
+    },
+    {
+      "studentId": "2601621559",
+      "fullName": "Vương Vi Ngọc Tâm",
+      "className": "3A7",
+      "dob": "28/09/2018",
+      "pob": "Bệnh viện đa khoa khu vực Long Thành Xã Long Thành, Tỉnh Đồng Nai Phường Long Thành Thành phố Đồng Nai",
+      "phone": "0972491623",
+      "gender": "Nữ",
+      "ethnic": "Sán Chay",
+      "policy": "Hộ nghèo",
+      "disabilityType": "",
+      "father": "Vương Văn Hậu",
+      "mother": "Vi Thị Bình",
+      "address": "Tổ DP 3 Cam Giá, Phường Gia Sàng"
+    },
+    {
+      "studentId": "2601628499",
+      "fullName": "Triệu Ngọc Hân",
+      "className": "5A7",
+      "dob": "28/10/2016",
+      "pob": "Trạm y tế xã Thượng Minh Xã Thượng Minh, Tỉnh Thái Nguyên Xã Thượng Minh Tỉnh Thái Nguyên",
+      "phone": "",
+      "gender": "Nữ",
+      "ethnic": "Dao",
+      "policy": "Hộ nghèo",
+      "disabilityType": "",
+      "father": "Triệu Văn Đại",
+      "mother": "Triệu Thị Hạnh",
+      "address": "Tổ 8, Phường Gia Sàng"
+    },
+    {
+      "studentId": "2612988507",
+      "fullName": "Ngô Phương Anh",
+      "className": "1A3",
+      "dob": "09/03/2020",
+      "pob": "Bệnh viện Trung ương Thái Nguyên Phường Phan Đình Phùng Tỉnh Thái Nguyên",
+      "phone": "0868932832",
+      "gender": "Nữ",
+      "ethnic": "Ngái",
+      "policy": "Hưởng chính sách học sinh Dân tộc bán trú (NĐ 66)",
+      "disabilityType": "",
+      "father": "Ngô Hồng Thái",
+      "mother": "Thẩm Ngọc Ánh",
+      "address": "Tổ 2, Phường Gia Sàng"
+    }
   ]
 };
 
 let RAW_PEOPLE = [];
 let RAW_CLASSES = [];
-let APP = { people: [], teams: [], degrees: [], classes: [], grades: [], campuses: [], youth: YOUTH_LIST };
+let RAW_SPECIAL = [];
+let APP = { people: [], teams: [], degrees: [], classes: [], grades: [], campuses: [], specialStudents: [], youth: YOUTH_LIST };
 let activeTeam = '';
 let isEditMode = false;
 let editingStaffIndex = -1;
+let editingSpecialIndex = -1;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -509,7 +3136,7 @@ function getDegreeCategory(deg) {
 
 function saveLocalCache() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ people: RAW_PEOPLE, classes: RAW_CLASSES, time: Date.now() }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ people: RAW_PEOPLE, classes: RAW_CLASSES, specialStudents: RAW_SPECIAL, time: Date.now() }));
   } catch (e) {}
 }
 
@@ -530,6 +3157,9 @@ function toggleEditMode() {
   btn.innerHTML = isEditMode ? '🔒 Khóa chế độ sửa' : '✏️ Bật chế độ sửa số liệu';
   $('editBanner').hidden = !isEditMode;
   $('studentEditActions').hidden = !isEditMode;
+  $('specialEditActions').hidden = !isEditMode;
+  $('btnAddSpecial').hidden = !isEditMode;
+  $('specialActionCol').hidden = !isEditMode;
   $('staffEditActions').hidden = !isEditMode;
   $('btnAddStaff').hidden = !isEditMode;
   $('staffActionCol').hidden = !isEditMode;
@@ -651,7 +3281,7 @@ async function saveChangesToSheets() {
     const res = await fetch(SHEET_API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ people: RAW_PEOPLE, classes: RAW_CLASSES })
+      body: JSON.stringify({ people: RAW_PEOPLE, classes: RAW_CLASSES, specialStudents: RAW_SPECIAL })
     });
     const json = await res.json();
     if (json.status === 'ok') {
@@ -672,7 +3302,7 @@ async function saveChangesToSheets() {
 }
 
 function exportUpdatedHTML() {
-  const newDataObj = { people: RAW_PEOPLE, classes: RAW_CLASSES };
+  const newDataObj = { people: RAW_PEOPLE, classes: RAW_CLASSES, specialStudents: RAW_SPECIAL };
   let docHtml = '<!DOCTYPE html>' + document.documentElement.outerHTML;
   docHtml = docHtml.replace(/const EMBEDDED_DATA = \{[\s\S]*?\n\};\n/, 'const EMBEDDED_DATA = ' + JSON.stringify(newDataObj, null, 2) + ';\n');
   const a = document.createElement('a');
@@ -681,9 +3311,10 @@ function exportUpdatedHTML() {
   a.click();
 }
 
-function buildComputedState(rawPeople, rawClasses) {
+function buildComputedState(rawPeople, rawClasses, rawSpecial) {
   RAW_PEOPLE = JSON.parse(JSON.stringify((rawPeople && rawPeople.length) ? rawPeople : EMBEDDED_DATA.people));
   RAW_CLASSES = JSON.parse(JSON.stringify((rawClasses && rawClasses.length) ? rawClasses : EMBEDDED_DATA.classes));
+  RAW_SPECIAL = JSON.parse(JSON.stringify((rawSpecial && rawSpecial.length) ? rawSpecial : (EMBEDDED_DATA.specialStudents || [])));
   APP.people = RAW_PEOPLE;
   
   const teamMap = new Map();
@@ -769,6 +3400,32 @@ function buildComputedState(rawPeople, rawClasses) {
       disabled: list.reduce((s, x) => s + x.disabled, 0)
     };
   });
+
+  const classMap = new Map(APP.classes.map(c => [c.className, c]));
+  APP.specialStudents = RAW_SPECIAL.map((s, idx) => {
+    const clsObj = classMap.get(s.className);
+    const gradeNum = clsObj ? clsObj.grade : (parseInt(String(s.className || '')[0], 10) || 0);
+    const level = clsObj ? clsObj.level : (gradeNum <= 5 ? 'Tiểu học' : 'THCS');
+    const campus = clsObj ? clsObj.campus : '—';
+    const gvcnName = clsObj ? clsObj.gvcnName : '';
+    const gvcnPhone = clsObj ? clsObj.gvcnPhone : '';
+    const gvcnPersonIndex = clsObj ? clsObj.gvcnPersonIndex : -1;
+    const hasDis = Boolean(String(s.disabilityType || '').trim());
+    const polStr = String(s.policy || '').trim();
+    const hasPol = Boolean(polStr && normalizeText(polStr) !== 'khong');
+    return {
+      ...s,
+      _rawIndex: idx,
+      grade: gradeNum,
+      level,
+      campus,
+      gvcnName,
+      gvcnPhone,
+      gvcnPersonIndex,
+      hasDis,
+      hasPol
+    };
+  });
 }
 
 function renderAllViews() {
@@ -805,7 +3462,25 @@ function renderAllViews() {
   $('ovRowTotalHS').textContent = `${fmtNum(totalHS)} học sinh (${APP.classes.length} lớp)`;
   $('ovRowGenderHS').textContent = `${fmtNum(maleHS)} Nam (${totalHS?(100*maleHS/totalHS).toFixed(2):0}%) · ${fmtNum(femaleHS)} Nữ (${totalHS?(100*femaleHS/totalHS).toFixed(2):0}%)`;
   $('ovRowEthnicHS').textContent = `${fmtNum(ethnicHS)} học sinh (${totalHS?(100*ethnicHS/totalHS).toFixed(2):0}%) · Nữ DT: ${fmtNum(ethnicFemHS)} em`;
-  $('ovRowDisabledHS').textContent = `${fmtNum(disabledHS)} học sinh (${totalHS?(100*disabledHS/totalHS).toFixed(2):0}% · Tiểu học: ${priDisabled} · THCS: ${secDisabled})`;
+  const disIntelCnt = APP.specialStudents.filter(s => normalizeText(s.disabilityType).includes('tri tue')).length;
+  const disMotorCnt = APP.specialStudents.filter(s => normalizeText(s.disabilityType).includes('van dong')).length;
+  const disHearCnt = APP.specialStudents.filter(s => normalizeText(s.disabilityType).includes('nghe')).length;
+  const disOtherCnt = APP.specialStudents.filter(s => s.hasDis && !normalizeText(s.disabilityType).includes('tri tue') && !normalizeText(s.disabilityType).includes('van dong') && !normalizeText(s.disabilityType).includes('nghe')).length;
+  $('ovRowDisabledHS').textContent = `${fmtNum(disabledHS)} học sinh (Trí tuệ: ${disIntelCnt} · Vận động: ${disMotorCnt} · Nghe: ${disHearCnt} · Khác: ${disOtherCnt})`;
+  const polCounts = {};
+  APP.specialStudents.forEach(s => {
+    if (s.hasPol) {
+      let label = s.policy;
+      if (normalizeText(label).includes('dan toc ban tru')) label = 'DT Ngái (NĐ 66/423)';
+      else if (normalizeText(label).includes('tan tat')) label = 'Tàn tật, KT hưởng TC';
+      else if (normalizeText(label).includes('mo coi')) label = 'Mồ côi cả cha mẹ';
+      else if (normalizeText(label).includes('thuong binh')) label = 'Con TB/BB';
+      polCounts[label] = (polCounts[label] || 0) + 1;
+    }
+  });
+  const polSummary = Object.entries(polCounts).map(([k, v]) => `${k}: ${v}`).join(' · ');
+  $('ovRowPolicyHS').textContent = `${APP.specialStudents.length} HS theo dõi (${polSummary || '—'})`;
+  $('badgeSpecialCount').textContent = `${APP.specialStudents.length} HS`;
   $('ovRowLevelHS').textContent = `Tiểu học: ${fmtNum(priClasses.reduce((s,x)=>s+x.total,0))} HS (${priClasses.length} lớp) · THCS: ${fmtNum(secClasses.reduce((s,x)=>s+x.total,0))} HS (${secClasses.length} lớp)`;
   $('ovRowSemiHS').textContent = `${fmtNum(semiHS)} học sinh (${totalHS?(100*semiHS/totalHS).toFixed(1):0}%) · Nội trú: 0`;
 
@@ -862,6 +3537,7 @@ function renderAllViews() {
 
   renderCampusCards('overviewCampusGrid', true);
   renderStudents();
+  renderSpecialStudents();
   render();
 }
 
@@ -1062,6 +3738,276 @@ function downloadCSV() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download = 'Danh_ba_nhan_su_915.csv'; a.click();
 }
 
+
+function switchStudentSubTab(sub) {
+  ['classes', 'special'].forEach(s => {
+    $('stSubView-' + s).hidden = (s !== sub);
+    $('stSubBtn-' + s).classList.toggle('active', s === sub);
+  });
+}
+
+function selectSpecialDetail(val) {
+  const el = $('spDetailFilter');
+  el.value = (el.value === val) ? '' : val;
+  renderSpecialStudents();
+}
+
+function resetSpecialFilters() {
+  $('spq').value = '';
+  $('spGroupFilter').value = '';
+  $('spCampusFilter').value = '';
+  $('spLevelFilter').value = '';
+  $('spDetailFilter').value = '';
+  renderSpecialStudents();
+}
+
+function getFilteredSpecialStudents() {
+  const gf = $('spGroupFilter').value;
+  const cf = $('spCampusFilter').value;
+  const lf = $('spLevelFilter').value;
+  const df = $('spDetailFilter').value;
+  const q = normalizeText($('spq').value);
+  return APP.specialStudents.filter(s => {
+    if (gf === 'disabled' && !s.hasDis) return false;
+    if (gf === 'policy' && s.hasDis) return false;
+    if (gf === 'both' && !(s.hasDis && s.hasPol)) return false;
+    if (cf && s.campus !== cf) return false;
+    if (lf && s.level !== lf) return false;
+    if (df) {
+      if (df.startsWith('DIS:')) {
+        if (s.disabilityType !== df.slice(4)) return false;
+      } else if (df.startsWith('POL:')) {
+        if (s.policy !== df.slice(4)) return false;
+      }
+    }
+    if (q) {
+      const hay = normalizeText(`${s.studentId} ${s.fullName} ${s.className} ${s.campus} ${s.ethnic} ${s.disabilityType} ${s.policy} ${s.father} ${s.mother} ${s.phone} ${s.address} ${s.gvcnName}`);
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderSpecialStudents() {
+  const all = APP.specialStudents;
+  const disList = all.filter(s => s.hasDis);
+  const disPri = disList.filter(s => s.level === 'Tiểu học').length;
+  const disSec = disList.filter(s => s.level === 'THCS').length;
+  const allPri = all.filter(s => s.level === 'Tiểu học').length;
+  const allSec = all.filter(s => s.level === 'THCS').length;
+
+  const disIntel = disList.filter(s => normalizeText(s.disabilityType).includes('tri tue')).length;
+  const disMotor = disList.filter(s => normalizeText(s.disabilityType).includes('van dong')).length;
+  const disHear = disList.filter(s => normalizeText(s.disabilityType).includes('nghe')).length;
+  const disOther = disList.length - disIntel - disMotor - disHear;
+  const polOnly = all.filter(s => !s.hasDis).length;
+
+  $('spTotal').textContent = all.length;
+  $('spTotalSub').textContent = `Tiểu học: ${allPri} · THCS: ${allSec}`;
+  $('spDisTotal').textContent = disList.length;
+  $('spDisSub').textContent = `Tiểu học: ${disPri} · THCS: ${disSec}`;
+  $('spDisIntel').textContent = disIntel;
+  $('spDisIntelPct').textContent = `${disList.length ? (100 * disIntel / disList.length).toFixed(1) : 0}% tổng HS khuyết tật`;
+  $('spDisMotor').textContent = disMotor;
+  $('spDisMotorPct').textContent = `${disList.length ? (100 * disMotor / disList.length).toFixed(1) : 0}% tổng HS khuyết tật`;
+  $('spDisOther').textContent = disHear + disOther;
+  $('spDisOtherSub').textContent = `Nghe: ${disHear} · Khác: ${disOther}`;
+  $('spPolOnly').textContent = polOnly;
+
+  // Build breakdown cards for disability types & policy types
+  const catItems = [];
+  const disMap = new Map();
+  disList.forEach(s => {
+    const k = s.disabilityType;
+    if (!disMap.has(k)) disMap.set(k, { key: 'DIS:' + k, title: k, group: 'Dạng khuyết tật', count: 0, pri: 0, sec: 0, badgeCls: 'rose' });
+    const item = disMap.get(k);
+    item.count++;
+    if (s.level === 'Tiểu học') item.pri++; else item.sec++;
+  });
+  Array.from(disMap.values()).sort((a, b) => b.count - a.count).forEach(x => catItems.push(x));
+
+  const polMap = new Map();
+  all.filter(s => s.hasPol).forEach(s => {
+    const k = s.policy;
+    if (!polMap.has(k)) {
+      let shortTitle = k;
+      if (normalizeText(k).includes('dan toc ban tru')) shortTitle = 'DT Ngái (NĐ 66 / NĐ 423)';
+      polMap.set(k, { key: 'POL:' + k, title: shortTitle, fullDesc: k, group: 'Diện chính sách', count: 0, pri: 0, sec: 0, badgeCls: 'teal' });
+    }
+    const item = polMap.get(k);
+    item.count++;
+    if (s.level === 'Tiểu học') item.pri++; else item.sec++;
+  });
+  Array.from(polMap.values()).sort((a, b) => b.count - a.count).forEach(x => catItems.push(x));
+
+  const curDet = $('spDetailFilter').value;
+  const detSel = $('spDetailFilter');
+  detSel.innerHTML = '<option value="">Tất cả dạng tật / diện CS</option>';
+  catItems.forEach(c => {
+    const o = document.createElement('option');
+    o.value = c.key;
+    o.textContent = `${c.title} (${c.count})`;
+    detSel.appendChild(o);
+  });
+  detSel.value = curDet;
+
+  $('specialCategoryGrid').innerHTML = catItems.map(c => {
+    const isAct = curDet === c.key ? 'active' : '';
+    const cardCls = c.badgeCls === 'teal' ? 'team campus-card' : 'team';
+    return `<article class="${cardCls} ${isAct}" onclick="selectSpecialDetail('${esc(c.key)}')">
+      <h3><span>${esc(c.title)}</span><span class="tag ${c.badgeCls}">${esc(c.group)}</span></h3>
+      <div class="count">${c.count} <small style="font-size:13px;font-weight:500">học sinh</small></div>
+      <div class="split"><span>Tiểu học: <b>${c.pri}</b></span><span>THCS: <b>${c.sec}</b></span></div>
+    </article>`;
+  }).join('');
+
+  const arr = getFilteredSpecialStudents();
+  $('specialResultCount').textContent = `Hiển thị ${arr.length} / ${all.length} học sinh`;
+  $('specialTableTitle').textContent = `Danh sách chi tiết (${arr.length} học sinh)`;
+
+  $('specialRows').innerHTML = arr.map((s, i) => {
+    const badgeCls = s.campus === 'Trường chính' ? '' : (s.campus === 'Phân hiệu 1' ? 'purple' : 'teal');
+    const disTag = s.hasDis ? `<span class="tag rose">${esc(s.disabilityType)}</span>` : `<span style="color:var(--muted)">—</span>`;
+    const polTag = s.hasPol ? `<span class="tag gold">${esc(s.policy)}</span>` : `<span style="color:var(--muted)">Không</span>`;
+    const parents = [s.father ? `Bố: ${esc(s.father)}` : '', s.mother ? `Mẹ: ${esc(s.mother)}` : ''].filter(Boolean).join('<br>') || '—';
+    const actionTd = isEditMode
+      ? `<td style="white-space:nowrap"><button class="btn secondary sm" onclick="openSpecialForm(${s._rawIndex})">Sửa</button> <button class="btn danger sm" onclick="removeSpecial(${s._rawIndex})">Xóa</button></td>`
+      : '';
+    return `<tr>
+      <td>${i + 1}</td>
+      <td style="font-family:monospace;font-size:12px">${esc(s.studentId)}</td>
+      <td class="name"><a href="#" onclick="specialProfile(${s._rawIndex});return false" style="color:inherit;text-decoration:none">${esc(s.fullName)}</a></td>
+      <td><b>${esc(s.className)}</b> <span class="tag ${badgeCls}">${esc(s.campus)}</span></td>
+      <td>${esc(s.dob)}</td>
+      <td>${esc(s.gender)}</td>
+      <td>${esc(s.ethnic)}</td>
+      <td>${disTag}</td>
+      <td>${polTag}</td>
+      <td style="font-size:12px;line-height:1.45">${parents}</td>
+      <td class="phone">${esc(s.phone || '—')}</td>
+      <td style="font-size:12px">${esc(s.address || '—')}</td>
+      ${actionTd}
+    </tr>`;
+  }).join('');
+  $('specialEmpty').hidden = arr.length > 0;
+}
+
+function specialProfile(idx) {
+  const s = APP.specialStudents[idx];
+  if (!s) return;
+  $('mName').textContent = s.fullName;
+  $('mTeam').textContent = `Lớp ${s.className} · ${s.campus}`;
+  const gvInfo = s.gvcnName ? `${s.gvcnName}${s.gvcnPhone ? ' (' + s.gvcnPhone + ')' : ''}` : '—';
+  const fields = [
+    ['Mã học sinh', s.studentId],
+    ['Ngày sinh · Giới tính', `${s.dob || '—'} · ${s.gender || '—'}`],
+    ['Dân tộc', s.ethnic],
+    ['Dạng khuyết tật', s.disabilityType || 'Không'],
+    ['Diện chính sách', s.policy || 'Không'],
+    ['GVCN phụ trách', gvInfo],
+    ['Họ tên cha', s.father],
+    ['Họ tên mẹ', s.mother],
+    ['Số điện thoại liên hệ', s.phone],
+    ['Hộ khẩu thường trú', s.address],
+    ['Nơi sinh', s.pob]
+  ];
+  $('details').innerHTML = fields.map(([a, b]) => `<div class="detail"><label>${esc(a)}</label><div>${esc(b) || '—'}</div></div>`).join('');
+  $('overlay').classList.add('show');
+}
+
+function openSpecialForm(idx) {
+  editingSpecialIndex = idx;
+  const clsSel = $('spfClass');
+  clsSel.innerHTML = APP.classes.map(c => `<option value="${esc(c.className)}">${esc(c.className)} (${esc(c.campus)})</option>`).join('');
+  if (idx >= 0 && RAW_SPECIAL[idx]) {
+    const s = RAW_SPECIAL[idx];
+    $('spmTitle').textContent = 'Cập nhật hồ sơ học sinh';
+    $('spfName').value = s.fullName || '';
+    $('spfCode').value = s.studentId || '';
+    $('spfClass').value = s.className || '1A1';
+    $('spfDob').value = s.dob || '';
+    $('spfGender').value = s.gender || 'Nam';
+    $('spfEthnic').value = s.ethnic || 'Kinh';
+    $('spfDisType').value = s.disabilityType || '';
+    $('spfPolicy').value = s.policy || 'Không';
+    $('spfFather').value = s.father || '';
+    $('spfMother').value = s.mother || '';
+    $('spfPhone').value = s.phone || '';
+    $('spfPob').value = s.pob || '';
+    $('spfAddress').value = s.address || '';
+  } else {
+    $('spmTitle').textContent = 'Thêm học sinh diện khuyết tật / chính sách';
+    $('spfName').value = '';
+    $('spfCode').value = '';
+    $('spfClass').value = '1A1';
+    $('spfDob').value = '';
+    $('spfGender').value = 'Nam';
+    $('spfEthnic').value = 'Kinh';
+    $('spfDisType').value = '';
+    $('spfPolicy').value = 'Không';
+    $('spfFather').value = '';
+    $('spfMother').value = '';
+    $('spfPhone').value = '';
+    $('spfPob').value = '';
+    $('spfAddress').value = '';
+  }
+  $('specialModalOverlay').classList.add('show');
+}
+
+function closeSpecialModal() {
+  $('specialModalOverlay').classList.remove('show');
+}
+
+function submitSpecialForm() {
+  const name = $('spfName').value.trim();
+  if (!name) { alert('Vui lòng nhập Họ và tên học sinh!'); return; }
+  const record = {
+    studentId: $('spfCode').value.trim(),
+    fullName: name,
+    className: $('spfClass').value,
+    dob: $('spfDob').value.trim(),
+    pob: $('spfPob').value.trim(),
+    phone: $('spfPhone').value.trim(),
+    gender: $('spfGender').value,
+    ethnic: $('spfEthnic').value.trim() || 'Kinh',
+    policy: $('spfPolicy').value.trim() || 'Không',
+    disabilityType: $('spfDisType').value,
+    father: $('spfFather').value.trim(),
+    mother: $('spfMother').value.trim(),
+    address: $('spfAddress').value.trim()
+  };
+  if (editingSpecialIndex >= 0) {
+    RAW_SPECIAL[editingSpecialIndex] = record;
+  } else {
+    RAW_SPECIAL.push(record);
+  }
+  closeSpecialModal();
+  saveLocalCache();
+  buildComputedState(RAW_PEOPLE, RAW_CLASSES, RAW_SPECIAL);
+  renderAllViews();
+}
+
+function removeSpecial(idx) {
+  const s = RAW_SPECIAL[idx];
+  if (!s) return;
+  if (!confirm(`Xác nhận xóa học sinh "${s.fullName}" khỏi danh sách theo dõi?`)) return;
+  RAW_SPECIAL.splice(idx, 1);
+  saveLocalCache();
+  buildComputedState(RAW_PEOPLE, RAW_CLASSES, RAW_SPECIAL);
+  renderAllViews();
+}
+
+function downloadSpecialCSV() {
+  const arr = getFilteredSpecialStudents();
+  const headers = ['STT','Mã học sinh','Họ và tên','Lớp','Điểm trường','Cấp học','Ngày sinh','Giới tính','Dân tộc','Dạng khuyết tật','Diện chính sách','Họ tên cha','Họ tên mẹ','SĐT liên hệ','Hộ khẩu thường trú','GVCN'];
+  const rows = arr.map((s, i) => [i + 1, s.studentId, s.fullName, s.className, s.campus, s.level, s.dob, s.gender, s.ethnic, s.disabilityType || 'Không', s.policy || 'Không', s.father, s.mother, s.phone, s.address, s.gvcnName]);
+  const csv = '\ufeff' + [headers, ...rows].map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'DS_Hoc_sinh_khuyet_tat_chinh_sach_915.csv';
+  a.click();
+}
+
 async function forceReloadFromSheets(isSilent = false) {
   if (!SHEET_API_URL) return;
   try {
@@ -1072,10 +4018,12 @@ async function forceReloadFromSheets(isSilent = false) {
     const hasSheetClasses = json.classes && json.classes.length > 0;
     const hasSheetPeople = json.people && json.people.length > 0;
 
-    if (hasSheetClasses || hasSheetPeople) {
+    const hasSheetSpecial = json.specialStudents && json.specialStudents.length > 0;
+    if (hasSheetClasses || hasSheetPeople || hasSheetSpecial) {
       buildComputedState(
         hasSheetPeople ? json.people : EMBEDDED_DATA.people,
-        hasSheetClasses ? json.classes : EMBEDDED_DATA.classes
+        hasSheetClasses ? json.classes : EMBEDDED_DATA.classes,
+        hasSheetSpecial ? json.specialStudents : (EMBEDDED_DATA.specialStudents || [])
       );
       saveLocalCache();
       renderAllViews();
@@ -1094,16 +4042,17 @@ async function forceReloadFromSheets(isSilent = false) {
 async function init() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (saved && (saved.people || saved.classes)) {
-      buildComputedState(saved.people, saved.classes);
+    if (saved && (saved.people || saved.classes || saved.specialStudents)) {
+      buildComputedState(saved.people, saved.classes, saved.specialStudents);
     } else {
-      buildComputedState(EMBEDDED_DATA.people, EMBEDDED_DATA.classes);
+      buildComputedState(EMBEDDED_DATA.people, EMBEDDED_DATA.classes, EMBEDDED_DATA.specialStudents);
     }
   } catch (e) {
-    buildComputedState(EMBEDDED_DATA.people, EMBEDDED_DATA.classes);
+    buildComputedState(EMBEDDED_DATA.people, EMBEDDED_DATA.classes, EMBEDDED_DATA.specialStudents);
   }
   renderAllViews();
   await forceReloadFromSheets(true);
 }
 init();
 </script></body></html>
+Analyzing
